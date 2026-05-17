@@ -25,7 +25,7 @@
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: #faf6ec url("./icon-512.png?v=9") center/contain no-repeat;
+  background: #faf6ec url("./splash-image.png?v=1") center/contain no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4368,7 +4368,10 @@ JSON 배열만 반환 (마크다운 금지):
     step: f.step,
     value: f.val != null ? f.val : "",
     onChange: e => {
-      const v = e.target.value === "" ? 0 : Number(e.target.value);
+      // 콤마·공백 제거 + Number 변환 (NaN 방지)
+      const raw = String(e.target.value || "").replace(/[,\s]/g, "");
+      const n = raw === "" ? 0 : Number(raw);
+      const v = isFinite(n) ? n : 0;
       setPortfolio(p => p.map(x => x.id === s.id ? { ...x, [f.key]: v } : x));
     },
     style: { width: "100%", background: "#111", border: "1px solid #222", borderRadius: 8, color: "#fff", fontSize: 13, fontWeight: 600, padding: "7px 9px", fontFamily: "inherit", outline: "none", boxSizing: "border-box", textAlign: "right" }
@@ -5179,13 +5182,23 @@ JSON 배열만 반환 (마크다운 금지):
       val: fmtPriceCur(lp)
     }, {
       label: "매수원가",
-      val: fmtCur(stock.costBasis)
+      val: fmtCur(Number(stock.costBasis) || 0)
     }, {
       label: "수량",
-      val: stock.shares.toLocaleString("en-US") + "주"
+      val: (Number(stock.shares) || 0).toLocaleString("en-US") + "주"
+    }, {
+      label: "평단가",
+      val: (() => {
+        const sh = Number(stock.shares) || 0;
+        const cb = Number(stock.costBasis) || 0;
+        return sh > 0 ? fmtPriceCur(cb / sh) : "—";
+      })()
+    }, {
+      label: "수익률",
+      val: (pnl >= 0 ? "+" : "") + pnlPct.toFixed(2) + "%"
     }, {
       label: "섹터",
-      val: stock.sector
+      val: stock.sector || "—"
     }].map(m => /*#__PURE__*/React.createElement("div", {
       key: m.label,
       style: {

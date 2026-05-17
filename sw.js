@@ -7,7 +7,7 @@
  *  - Navigation fallback: if offline → serve cached index.html
  */
 
-const CACHE_VERSION = "v46.2026-05-16-splash-beige";
+const CACHE_VERSION = "v47.2026-05-16-splash-image";
 const SHELL_CACHE = `shell-${CACHE_VERSION}`;
 const CDN_CACHE = `cdn-${CACHE_VERSION}`;
 
@@ -15,9 +15,10 @@ const SHELL_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon-192.png?v=8",
-  "./icon-512.png?v=8",
-  "./icon-512-maskable.png?v=8",
+  "./icon-192.png?v=10",
+  "./icon-512.png?v=10",
+  "./icon-512-maskable.png?v=10",
+  "./splash-image.png?v=1",
 ];
 
 const LIVE_API_HOSTS = [
