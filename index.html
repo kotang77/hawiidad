@@ -1616,6 +1616,18 @@ function App() {
   const [tickerNewsLoading, setTickerNewsLoading] = useState({});
   const [tickerNewsRefreshed, setTickerNewsRefreshed] = useState({}); // 티커 → 마지막 갱신 시각(ms)
   const [tickerNewsError, setTickerNewsError] = useState({}); // 티커 → 에러 메시지
+  // ===== 100억 뉴스 탭: 뉴스 / 공시 뷰 토글 =====
+  const [zeroView, setZeroView] = useState("news"); // "news" | "disclosure"
+  // 공시(SEC filings) 상태 — 티커별 배열 (localStorage 캐시)
+  const [disclosures, setDisclosures] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("disclosures_v1") || "{}"); } catch (e) { return {}; }
+  });
+  const [disclosuresLoading, setDisclosuresLoading] = useState(false);
+  const [disclosureError, setDisclosureError] = useState("");
+  // 알림 권한 상태
+  const [notifPermission, setNotifPermission] = useState(() => {
+    try { return (typeof Notification !== "undefined") ? Notification.permission : "unsupported"; } catch (e) { return "unsupported"; }
+  });
   // ===== 투자노트(Investment Notes) 상태 =====
   // 저장 키: localStorage.investment_notes_v1
   //   { notes:[{id,date,type,ticker?,content}], principles:[{id,text,source:[noteIds],extractedAt}],
@@ -2692,6 +2704,106 @@ ${newsCtx || "-"}
       setTickerNewsLoading(prev => { const n = { ...prev }; delete n[ticker]; return n; });
     }
   }, []);
+  // ===== 알림(Notification API) 헬퍼 =====
+  // 앱이 열려 있을 때만 동작하는 로컬 알림 (정적 사이트라 서버 푸시는 불가)
+  const requestNotifPermission = useCallback(async () => {
+    if (typeof Notification === "undefined") {
+      setNotifPermission("unsupported");
+      return "unsupported";
+    }
+    try {
+      const p = await Notification.requestPermission();
+      setNotifPermission(p);
+      if (p === "granted") {
+        try { new Notification("부의확신 알림 켜짐", { body: "보유 종목 공시·핫뉴스 발생 시 알려드립니다.", icon: "./icon-192.png?v=11" }); } catch (e) {}
+      }
+      return p;
+    } catch (e) {
+      return "denied";
+    }
+  }, []);
+  const fireNotification = useCallback((title, body) => {
+    try {
+      if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+      // SW 등록되어 있으면 SW 통해, 아니면 직접
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(reg => {
+          try { reg.showNotification(title, { body, icon: "./icon-192.png?v=11", badge: "./icon-192.png?v=11", tag: "boohwak-" + Date.now() }); }
+          catch (e) { try { new Notification(title, { body, icon: "./icon-192.png?v=11" }); } catch (e2) {} }
+        }).catch(() => { try { new Notification(title, { body }); } catch (e) {} });
+      } else {
+        new Notification(title, { body, icon: "./icon-192.png?v=11" });
+      }
+    } catch (e) {}
+  }, []);
+  // ===== 공시(SEC filings) 조회 — Finnhub /stock/filings =====
+  // 보유 종목별 최근 공시를 가져와 정리. 새 공시 감지 시 알림 발사.
+  const SEEN_FILINGS_KEY = "seen_filings_v1";
+  const fetchDisclosures = useCallback(async (silent = false) => {
+    const held = (portfolio || []).map(p => p.ticker).filter(Boolean);
+    if (!held.length) { setDisclosureError("보유 종목이 없습니다"); return; }
+    if (!silent) { setDisclosuresLoading(true); setDisclosureError(""); }
+    const cutoffMs = Date.now() - 90 * 86400000; // 최근 90일
+    let seen = {};
+    try { seen = JSON.parse(localStorage.getItem(SEEN_FILINGS_KEY) || "{}"); } catch (e) {}
+    const newSeen = { ...seen };
+    const result = {};
+    const newlyDetected = [];
+    await Promise.all(held.map(async (tk) => {
+      try {
+        const r = await fetch(`https://finnhub.io/api/v1/stock/filings?symbol=${encodeURIComponent(tk)}&token=${FINNHUB_KEY}`, { signal: AbortSignal.timeout(8000) });
+        if (!r.ok) return;
+        const arr = await r.json();
+        if (!Array.isArray(arr)) return;
+        const recent = arr
+          .filter(f => {
+            const dt = new Date(f.filedDate || f.acceptedDate || 0).getTime();
+            return dt && dt >= cutoffMs;
+          })
+          .sort((a, b) => new Date(b.filedDate || b.acceptedDate) - new Date(a.filedDate || a.acceptedDate))
+          .slice(0, 8)
+          .map(f => ({
+            form: f.form || "?",
+            filedDate: (f.filedDate || f.acceptedDate || "").slice(0, 10),
+            url: f.reportUrl || f.filingUrl || "",
+            accessNumber: f.accessNumber || ""
+          }));
+        if (recent.length) result[tk] = recent;
+        // 새 공시 감지: accessNumber 기준
+        const prevSet = new Set(seen[tk] || []);
+        const curIds = recent.map(f => f.accessNumber).filter(Boolean);
+        const fresh = curIds.filter(id => !prevSet.has(id));
+        if (fresh.length && seen[tk]) { // 최초 로드(seen 없음)는 알림 안 함
+          const top = recent.find(f => f.accessNumber === fresh[0]);
+          newlyDetected.push({ ticker: tk, form: top ? top.form : "공시", date: top ? top.filedDate : "" });
+        }
+        newSeen[tk] = curIds;
+      } catch (e) { /* 개별 티커 실패 무시 */ }
+    }));
+    try { localStorage.setItem(SEEN_FILINGS_KEY, JSON.stringify(newSeen)); } catch (e) {}
+    try { localStorage.setItem("disclosures_v1", JSON.stringify(result)); } catch (e) {}
+    setDisclosures(result);
+    if (!silent) setDisclosuresLoading(false);
+    // 새 공시 알림
+    if (newlyDetected.length) {
+      const first = newlyDetected[0];
+      const more = newlyDetected.length > 1 ? ` 외 ${newlyDetected.length - 1}건` : "";
+      fireNotification(`📢 ${first.ticker} 신규 공시 (${first.form})${more}`, `${first.date} 공시가 등록되었습니다. 100억 뉴스 → 공시 탭에서 확인하세요.`);
+    }
+    if (!Object.keys(result).length && !silent) setDisclosureError("최근 90일 공시를 찾지 못했습니다");
+  }, [portfolio, fireNotification]);
+  // 100억 뉴스 탭 진입 시: 공시 백그라운드 조회 (새 공시 감지 → 알림). Finnhub라 API 키 불필요
+  useEffect(() => {
+    if (tab !== "zero") return;
+    if (!Array.isArray(portfolio) || portfolio.length === 0) return;
+    let lastTs = 0;
+    try { lastTs = parseInt(localStorage.getItem("disclosures_ts") || "0", 10); } catch (e) {}
+    if (Date.now() - lastTs > 1800000) { // 30분마다 백그라운드 갱신
+      fetchDisclosures(true).then(() => {
+        try { localStorage.setItem("disclosures_ts", String(Date.now())); } catch (e) {}
+      }).catch(() => {});
+    }
+  }, [tab, portfolio, fetchDisclosures]);
   // ────────────────────────────────────────────────────────────────────────
   // 사진 업로드로 포트폴리오가 바뀌면 __NEWS_DATA(zeroStocks, scenarioRationale,
   // stockNews)를 새 포트폴리오에 맞춰 자동 동기화한다.
@@ -6498,13 +6610,8 @@ JSON 배열만 반환 (마크다운 금지):
     const now = new Date();
     const ref = ND.lastUpdated ? new Date(ND.lastUpdated) : now;
     const dayMs = 86400000;
-    const cutoff = newsRange === "today" ? dayMs * 1.5 : newsRange === "week" ? dayMs * 7 : dayMs * 31;
-    const rangeLabel = { today: "오늘", week: "이번주", month: "이번달" }[newsRange];
-    const rangeButtons = [
-      { id: "today", label: "Today", ko: "오늘" },
-      { id: "week", label: "Weekly", ko: "이번주" },
-      { id: "month", label: "Monthly", ko: "이번달" }
-    ];
+    const cutoff = dayMs * 31; // 통합 핫뉴스: 최근 31일 단일 윈도우
+    const rangeLabel = "최근";
     const IMP = { high: { bg: "rgba(255,80,0,0.14)", fg: R, label: "중요" }, medium: { bg: "rgba(255,213,10,0.12)", fg: "#ffd60a", label: "참고" }, low: { bg: "#1a1a1a", fg: "#888", label: "일반" } };
     const TICKER_BG = (typeof TICKER_COLOR !== "undefined" && TICKER_COLOR) || {};
     const portfolioOrder = (portfolio || []).map(p => p.ticker);
@@ -6517,8 +6624,8 @@ JSON 배열만 반환 (마크다운 금지):
         const d = new Date(n.date);
         const ageMs = now.getTime() - d.getTime();
         if (ageMs > cutoff || ageMs < -dayMs * 2) return;
-        const ok = newsRange === "today" ? n.importance === "high" : n.importance !== "low";
-        if (!ok) return;
+        if (n.importance === "low") return; // medium 이상만 핫뉴스로
+
         allNews.push({ n: n, ticker: tk, name: pos ? pos.name : tk, sector: pos ? pos.sector : "" });
       });
     });
@@ -6566,23 +6673,36 @@ JSON 배열만 반환 (마크다운 금지):
         )
       ),
       /*#__PURE__*/React.createElement("div", {
-        style: { display: "flex", gap: 6, marginBottom: 14, background: "#0a0a0a", padding: 4, borderRadius: 10 }
+        style: { display: "flex", gap: 6, marginBottom: 12, background: "#0a0a0a", padding: 4, borderRadius: 10 }
       },
-        rangeButtons.map(b => /*#__PURE__*/React.createElement("button", {
+        [{ id: "news", label: "🔥 핫뉴스" }, { id: "disclosure", label: "📢 공시" }].map(b => /*#__PURE__*/React.createElement("button", {
           key: b.id,
-          onClick: () => setNewsRange(b.id),
+          onClick: () => {
+            setZeroView(b.id);
+            if (b.id === "disclosure" && Object.keys(disclosures || {}).length === 0) fetchDisclosures(false);
+          },
           style: {
             flex: 1, padding: "9px 0",
-            background: newsRange === b.id ? G : "transparent",
+            background: zeroView === b.id ? G : "transparent",
             border: "none", borderRadius: 7,
-            color: newsRange === b.id ? "#000" : "#888",
+            color: zeroView === b.id ? "#000" : "#888",
             fontSize: 12, fontWeight: 700,
             cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s"
           }
         }, b.label))
       ),
-      // 요약 줄: N건 / 중요 N건 / 에러 N건
-      /*#__PURE__*/React.createElement("div", {
+      // 알림 권한 안내/요청 (granted 아니면 표시)
+      notifPermission !== "granted" && notifPermission !== "unsupported" && /*#__PURE__*/React.createElement("button", {
+        onClick: requestNotifPermission,
+        style: {
+          width: "100%", marginBottom: 12, padding: "8px 12px",
+          background: "rgba(0,200,5,0.10)", border: "1px solid rgba(0,200,5,0.3)",
+          borderRadius: 8, color: "#00c805", fontSize: 11, fontWeight: 700,
+          cursor: "pointer", fontFamily: "inherit"
+        }
+      }, "🔔 공시·핫뉴스 알림 켜기 (앱 실행 중 발생 시 알림)"),
+      // 요약 줄 (뉴스 뷰에서만)
+      zeroView === "news" && /*#__PURE__*/React.createElement("div", {
         style: { fontSize: 11, color: "#666", marginBottom: 10, display: "flex", gap: 10, flexWrap: "wrap" }
       },
         /*#__PURE__*/React.createElement("span", null, rangeLabel, " 핫뉴스 ", /*#__PURE__*/React.createElement("b", { style: { color: "#bbb" } }, allNews.length), "건"),
@@ -6593,13 +6713,13 @@ JSON 배열만 반환 (마크다운 금지):
           "⚠ 갱신실패 ", errCount, "종목"
         )
       ),
-      portfolioOrder.length === 0 && /*#__PURE__*/React.createElement("div", {
+      zeroView === "news" && portfolioOrder.length === 0 && /*#__PURE__*/React.createElement("div", {
         style: { textAlign: "center", padding: "30px 0", color: "#666", fontSize: 13 }
       }, "📭 포트폴리오에 종목이 없습니다"),
-      portfolioOrder.length > 0 && allNews.length === 0 && /*#__PURE__*/React.createElement("div", {
+      zeroView === "news" && portfolioOrder.length > 0 && allNews.length === 0 && /*#__PURE__*/React.createElement("div", {
         style: { textAlign: "center", padding: "30px 0", color: "#555", fontSize: 12 }
-      }, "📭 ", rangeLabel, " 핫뉴스 없음 — '↻ 모두 갱신'으로 최신 뉴스를 불러오세요"),
-      allNews.map((row, i) => {
+      }, "📭 핫뉴스 없음 — '↻ 모두 갱신'으로 최신 뉴스를 불러오세요"),
+      zeroView === "news" && allNews.map((row, i) => {
         const n = row.n;
         const imp = IMP[n.importance] || IMP.low;
         const d = new Date(n.date);
@@ -6635,7 +6755,61 @@ JSON 배열만 반환 (마크다운 금지):
             style: { fontSize: 10, color: "#555" }
           }, "— ", n.source)
         );
-      })
+      }),
+      // ===== 공시 뷰 =====
+      zeroView === "disclosure" && (() => {
+        const heldTks = (portfolio || []).map(p => p.ticker).filter(Boolean);
+        const totalFilings = heldTks.reduce((s, tk) => s + ((disclosures[tk] || []).length), 0);
+        const FORM_LABEL = { "8-K": "수시공시", "10-Q": "분기보고", "10-K": "연차보고", "4": "내부자거래", "S-1": "증권신고", "424B": "투자설명", "6-K": "외국발행", "20-F": "외국연차", "13D": "지분5%↑", "13G": "지분보고", "DEF 14A": "위임장", "SC 13D": "지분5%↑" };
+        const formColor = (f) => /8-K|6-K/.test(f) ? "#ffd60a" : /10-K|10-Q|20-F/.test(f) ? "#00b4d8" : /^4$|13D|13G|SC 13/.test(f) ? "#ff8800" : "#888";
+        return /*#__PURE__*/React.createElement("div", null,
+          /*#__PURE__*/React.createElement("div", {
+            style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }
+          },
+            /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: "#666" } }, "보유 종목 최근 90일 공시 ", /*#__PURE__*/React.createElement("b", { style: { color: "#bbb" } }, totalFilings), "건"),
+            /*#__PURE__*/React.createElement("button", {
+              onClick: () => fetchDisclosures(false),
+              disabled: disclosuresLoading,
+              style: { background: disclosuresLoading ? "#1a1a1a" : "rgba(0,200,5,0.14)", border: `1px solid ${disclosuresLoading ? "#222" : "#00c80555"}`, color: disclosuresLoading ? "#555" : "#00c805", fontSize: 10, fontWeight: 700, padding: "3px 9px", borderRadius: 6, cursor: disclosuresLoading ? "default" : "pointer", fontFamily: "inherit" }
+            }, disclosuresLoading ? "조회중…" : "↻ 공시 갱신")
+          ),
+          disclosureError && /*#__PURE__*/React.createElement("div", {
+            style: { textAlign: "center", padding: "20px 0", color: "#ff8800", fontSize: 12 }
+          }, "⚠ ", disclosureError),
+          !disclosuresLoading && !disclosureError && totalFilings === 0 && /*#__PURE__*/React.createElement("div", {
+            style: { textAlign: "center", padding: "30px 0", color: "#555", fontSize: 12 }
+          }, "📭 공시 없음 — '↻ 공시 갱신'을 눌러 SEC 공시를 불러오세요"),
+          heldTks.map(tk => {
+            const fs = disclosures[tk] || [];
+            if (!fs.length) return null;
+            const pos = (portfolio || []).find(p => p.ticker === tk);
+            const tkColor = TICKER_BG[tk] || "#444";
+            return /*#__PURE__*/React.createElement("div", {
+              key: tk,
+              style: { marginBottom: 14, paddingBottom: 12, borderBottom: "1px solid #1a1a1a" }
+            },
+              /*#__PURE__*/React.createElement("div", {
+                style: { display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }
+              },
+                /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, fontWeight: 800, color: "#fff", background: tkColor, borderRadius: 5, padding: "2px 8px" } }, tk),
+                /*#__PURE__*/React.createElement("span", { style: { fontSize: 10, color: "#666" } }, pos ? pos.name : "")
+              ),
+              fs.map((f, fi) => /*#__PURE__*/React.createElement("a", {
+                key: fi,
+                href: f.url || "#",
+                target: "_blank",
+                rel: "noopener noreferrer",
+                style: { display: "flex", alignItems: "center", gap: 8, padding: "6px 0", textDecoration: "none", borderBottom: fi < fs.length - 1 ? "1px solid #141414" : "none" }
+              },
+                /*#__PURE__*/React.createElement("span", { style: { fontSize: 10, fontWeight: 700, color: formColor(f.form), background: formColor(f.form) + "1a", borderRadius: 4, padding: "2px 7px", minWidth: 44, textAlign: "center" } }, f.form),
+                /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: "#aaa", flex: 1 } }, FORM_LABEL[f.form] || "기타 공시"),
+                /*#__PURE__*/React.createElement("span", { style: { fontSize: 10, color: "#666" } }, f.filedDate),
+                f.url && /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: "#00b4d8" } }, "↗")
+              ))
+            );
+          })
+        );
+      })()
     );
   })(), /*#__PURE__*/React.createElement("div", {
     style: {
