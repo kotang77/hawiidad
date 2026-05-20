@@ -4571,11 +4571,11 @@ JSON 배열만 반환 (마크다운 금지):
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
-      marginBottom: 20
+      marginBottom: 10
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 18,
+      fontSize: 13,
       fontWeight: 700,
       color: "#fff",
       fontFamily: "inherit",
@@ -4591,13 +4591,13 @@ JSON 배열만 반환 (마크다운 금지):
     style: { textAlign: "right" }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 14,
+      fontSize: 11,
       fontWeight: 600,
       color: manualRate ? "#ffd60a" : rateError ? "#ff5000" : usdKrw ? "#fff" : "#555"
     }
   }, rateLoading && !usdKrw ? "로딩 중..." : usdKrw ? `₩${Math.round(manualRate || usdKrw).toLocaleString("ko-KR")}` : "—"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 8,
       color: rateError ? "#ff5000" : "#444",
       textAlign: "right"
     }
@@ -4617,10 +4617,10 @@ JSON 배열만 반환 (마크다운 금지):
       border: "1px solid #2a2a2a",
       borderRadius: 10,
       color: "#bbb",
-      width: 32,
-      height: 32,
+      width: 24,
+      height: 24,
       cursor: "pointer",
-      fontSize: 16,
+      fontSize: 12,
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
@@ -4635,17 +4635,17 @@ JSON 배열만 반환 (마크다운 금지):
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 8,
       color: "#666",
       letterSpacing: 1,
-      marginBottom: 4,
+      marginBottom: 2,
       textTransform: "uppercase"
     }
   }, "\uD3C9\uAC00\uAE08\uC561"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 36,
+      fontSize: 22,
       fontWeight: 800,
-      letterSpacing: -1.5,
+      letterSpacing: -0.8,
       lineHeight: 1,
       fontVariantNumeric: "tabular-nums"
     }
@@ -4667,8 +4667,8 @@ JSON 배열만 반환 (마크다운 금지):
       color: currency === c ? "#000" : (c === "KRW" && !rate) ? "#333" : "#888",
       border: "none",
       borderRadius: 999,
-      padding: "5px 11px",
-      fontSize: 11,
+      padding: "3px 8px",
+      fontSize: 9,
       fontWeight: 800,
       cursor: (c === "KRW" && !rate) ? "not-allowed" : "pointer",
       fontFamily: "inherit",
@@ -4679,23 +4679,23 @@ JSON 배열만 반환 (마크다운 금지):
       display: "flex",
       alignItems: "center",
       gap: 8,
-      marginBottom: 14
+      marginBottom: 8
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: 16,
+      fontSize: 11,
       fontWeight: 700,
       color: totalPnL >= 0 ? G : R
     }
   }, totalPnL >= 0 ? "\u25B2 +" : "\u25BC ", fmtCur(Math.abs(totalPnL))), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: 14,
+      fontSize: 10,
       fontWeight: 600,
       color: totalPnL >= 0 ? G : R
     }
   }, "(", pctFmt(totalPnLPct), ")"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: 12,
+      fontSize: 9,
       color: "#444"
     }
   }, "\uC804\uCCB4 \uC218\uC775")), /*#__PURE__*/React.createElement("button", {
@@ -4712,11 +4712,11 @@ JSON 배열만 반환 (마크다운 금지):
       width: "100%",
       background: "linear-gradient(135deg, rgba(0,200,5,0.07) 0%, rgba(0,200,5,0.015) 100%)",
       border: "1px solid rgba(0,200,5,0.18)",
-      borderRadius: 16,
-      padding: "14px 16px",
+      borderRadius: 12,
+      padding: "8px 11px",
       cursor: "pointer",
       textAlign: "left",
-      marginBottom: 10,
+      marginBottom: 6,
       fontFamily: "inherit"
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -4724,19 +4724,19 @@ JSON 배열만 반환 (마크다운 금지):
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
-      marginBottom: 10
+      marginBottom: 6
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 7,
       color: "#888",
       letterSpacing: 1.5,
-      marginBottom: 3,
+      marginBottom: 2,
       fontWeight: 700
     }
   }, "\u25CE TARGET 2030"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 17,
+      fontSize: 12,
       fontWeight: 700,
       color: "#fff",
       letterSpacing: -0.3,
@@ -4748,25 +4748,25 @@ JSON 배열만 반환 (마크다운 금지):
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 24,
+      fontSize: 16,
       fontWeight: 800,
       color: G,
       lineHeight: 1,
-      letterSpacing: -0.8,
+      letterSpacing: -0.5,
       fontVariantNumeric: "tabular-nums"
     }
   }, goalPct.toFixed(1) + "%"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 7,
       color: "#666",
-      marginTop: 3,
+      marginTop: 2,
       letterSpacing: 1
     }
   }, "\uB2EC\uC131"))), /*#__PURE__*/React.createElement("div", {
     style: {
       background: "#0a0a0a",
-      borderRadius: 6,
-      height: 7,
+      borderRadius: 4,
+      height: 5,
       overflow: "hidden",
       position: "relative"
     }
@@ -4775,7 +4775,7 @@ JSON 배열만 반환 (마크다운 금지):
       height: "100%",
       width: goalPct + "%",
       background: "linear-gradient(90deg, #00c805 0%, #4dff70 100%)",
-      borderRadius: 6,
+      borderRadius: 4,
       transition: "width 0.8s ease",
       boxShadow: "0 0 10px rgba(0,200,5,0.45)"
     }
@@ -4783,19 +4783,19 @@ JSON 배열만 반환 (마크다운 금지):
     style: {
       display: "flex",
       justifyContent: "space-between",
-      marginTop: 11,
-      gap: 8
+      marginTop: 7,
+      gap: 6
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 7,
       color: "#666",
       marginBottom: 2,
       letterSpacing: 0.5
     }
   }, "\uB0A8\uC740 \uAE30\uAC04"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 13,
+      fontSize: 10,
       fontWeight: 700,
       color: "#fff"
     }
@@ -4812,7 +4812,7 @@ JSON 배열만 반환 (마크다운 금지):
     }
   }, totalValue >= goal ? "\uCD08\uACFC\uB2EC\uC131" : "\uD544\uC694 \uAE08\uC561"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 13,
+      fontSize: 10,
       fontWeight: 700,
       color: totalValue >= goal ? G : "#ffd60a",
       fontVariantNumeric: "tabular-nums"
@@ -4830,7 +4830,7 @@ JSON 배열만 반환 (마크다운 금지):
     }
   }, "\uB9C8\uAC10"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 13,
+      fontSize: 10,
       fontWeight: 700,
       color: "#fff",
       fontVariantNumeric: "tabular-nums"
@@ -4838,8 +4838,8 @@ JSON 배열만 반환 (마크다운 금지):
   }, deadline)))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
-      gap: 16,
-      paddingTop: 8,
+      gap: 10,
+      paddingTop: 5,
       marginBottom: 4
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -4858,7 +4858,7 @@ JSON 배열만 반환 (마크다운 금지):
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 8,
       color: priceError ? R : priceLoading ? "#444" : G
     }
   }, priceLoading ? "주가 로딩" : priceError ? "주가 실패" : priceSource)), /*#__PURE__*/React.createElement("div", {
@@ -4877,7 +4877,7 @@ JSON 배열만 반환 (마크다운 금지):
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 8,
       color: rateError ? R : rateLoading ? "#444" : "#ffd60a"
     }
   }, rateLoading ? "환율 로딩" : rateError ? "환율 실패" : rateSource)), (lastUpdated || rateLastUpdated) && /*#__PURE__*/React.createElement("span", {
