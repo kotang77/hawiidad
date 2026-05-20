@@ -1658,6 +1658,12 @@ function App() {
   const [weeklyPickLoading, setWeeklyPickLoading] = useState(false);
   const [weeklyPickError, setWeeklyPickError] = useState("");
   const [weeklyPickShowCriteria, setWeeklyPickShowCriteria] = useState(false);
+  // ===== 이번주 추천 영화·도서 (투자 인사이트, 2000년 이후, 평가 우수) =====
+  const [weeklyMedia, setWeeklyMedia] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("weekly_media_v1") || "null"); } catch (e) { return null; }
+  });
+  const [weeklyMediaLoading, setWeeklyMediaLoading] = useState(false);
+  const [weeklyMediaError, setWeeklyMediaError] = useState("");
   // 회사 평가 (제로투원 6대 기준)
   const [companyQuery, setCompanyQuery] = useState("");
   const [companyAnalysis, setCompanyAnalysis] = useState(() => {
@@ -2439,6 +2445,9 @@ ${newsCtx || "-"}
     const cur = getCurrentWeekKey();
     if ((!weeklyPick || weeklyPick.weekKey !== cur) && !weeklyPickLoading && getApiKey()) {
       fetchWeeklyPick(false);
+    }
+    if ((!weeklyMedia || weeklyMedia.weekKey !== cur) && !weeklyMediaLoading && getApiKey()) {
+      fetchWeeklyMedia(false);
     }
   }, [tab]);
   // ===== 목표 달성 전략 (비중조정 + 신규매수) — Claude 호출 =====
@@ -3254,6 +3263,51 @@ ${sector.name} 섹터에 대해 최근 30일 핫뉴스를 종합해 정식 리�
       setWeeklyPickLoading(false);
     }
   }, [weeklyPick, notesStore, portfolio]);
+  // ===== 이번주 추천 영화·도서 (투자 인사이트) =====
+  const fetchWeeklyMedia = useCallback(async (force = false) => {
+    setWeeklyMediaError("");
+    const currentWeek = getCurrentWeekKey();
+    if (!force && weeklyMedia && weeklyMedia.weekKey === currentWeek) return;
+    if (!getApiKey()) {
+      setWeeklyMediaError("AI 분석 탭에서 API 키를 먼저 등록하세요");
+      return;
+    }
+    setWeeklyMediaLoading(true);
+    try {
+      const prevTitles = weeklyMedia ? `\n- 직전 추천(중복 금지): 영화 "${weeklyMedia.movie ? weeklyMedia.movie.title : ""}", 도서 "${weeklyMedia.book ? weeklyMedia.book.title : ""}"` : "";
+      const data = await callClaude({
+        model: "claude-sonnet-4-5",
+        max_tokens: 900,
+        system: `당신은 투자자에게 통찰을 주는 영화·도서를 큐레이션하는 전문가입니다.
+이번 주 추천 영화 1편과 도서 1권을 선정하세요.
+유효한 JSON만 반환 (코드펜스/설명 금지). 스키마:
+{
+  "movie": { "title": "한글 제목", "originalTitle": "원제", "year": 2010, "rating": "IMDb 8.2 / RT 90%", "insight": "이 작품에서 얻는 투자 인사이트 (시장심리·버블·기업가정신·리스크 등) 2문장", "where": "넷플릭스|디즈니+|왓챠|쿠팡플레이 등 시청처(불확실하면 'OTT/대여')" },
+  "book": { "title": "한글 제목", "originalTitle": "원제", "author": "저자", "year": 2008, "rating": "굿리즈 4.3 / 베스트셀러 등 권위 평가", "insight": "투자 인사이트 2문장", "takeaway": "핵심 교훈 한 줄" }
+}
+엄격한 규칙:
+- 영화·도서 모두 2000년 이후 발표작만 (year >= 2000)
+- 평가가 우수한 것만 (영화: IMDb 7.5+ 또는 RT 80%+ / 도서: 굿리즈 4.0+ 또는 공인된 베스트셀러·수상작)
+- 투자·경제·기업가정신·시장심리·금융위기·혁신 등 투자 인사이트를 명확히 주는 작품
+- 영화 예: 빅쇼트(2015), 마진콜(2011), 더울프오브월스트리트(2013), 소셜네트워크(2010), 인사이드잡(2010) 등
+- 도서 예: 블랙스완(2007), 돈의심리학(2020), 제로투원(2014), 행운에속지마라(2001) 등
+- 매주 다른 작품 추천 (다양성 확보)${prevTitles}`,
+        messages: [{ role: "user", content: `이번 주(${currentWeek}) 투자 인사이트를 주는 추천 영화 1편과 도서 1권을 JSON으로 추천해주세요. 한국어로.` }]
+      });
+      const raw = (data.content || []).map(c => c.text || "").join("").trim();
+      const cleaned = raw.replace(/^\u0060\u0060\u0060(?:json)?\s*/i, "").replace(/\s*\u0060\u0060\u0060$/, "").trim();
+      const m = cleaned.match(/\{[\s\S]*\}/);
+      const parsed = JSON.parse(m ? m[0] : cleaned);
+      if (!parsed.movie && !parsed.book) throw new Error("추천 응답 파싱 실패");
+      const media = { ...parsed, weekKey: currentWeek, generatedAt: new Date().toISOString() };
+      setWeeklyMedia(media);
+      try { localStorage.setItem("weekly_media_v1", JSON.stringify(media)); } catch (e) {}
+    } catch (err) {
+      setWeeklyMediaError(err.code === "INVALID_KEY" ? "API 키 오류" : err.code === "RATE_LIMIT" ? "호출 한도 초과" : "추천 실패: " + (err.message || ""));
+    } finally {
+      setWeeklyMediaLoading(false);
+    }
+  }, [weeklyMedia]);
   // ============================================================
   // 회사 평가 (제로투원 6대 기준 채점)
   //   TAM 25 + 독점 20 + 매출성장 15 + CEO 15 + 네트워크/스위칭 15 + 밸류에이션 10 = 100 (텐배거 최적화)
@@ -7176,6 +7230,68 @@ JSON 배열만 반환 (마크다운 금지):
           }, wp.weekKey || "—", " · ", wp.generatedAt ? new Date(wp.generatedAt).toLocaleDateString("ko-KR") : "—")
         )
       )
+    );
+  })(),
+  // ===== 이번주 추천 영화·도서 =====
+  (() => {
+    const wm = weeklyMedia;
+    const Card = (kind, icon, item, accent) => {
+      if (!item) return null;
+      return /*#__PURE__*/React.createElement("div", {
+        style: { background: "#0d0d0d", border: "1px solid #1a1a1a", borderRadius: 12, padding: "12px 14px", marginBottom: 10, borderLeft: `3px solid ${accent}` }
+      },
+        /*#__PURE__*/React.createElement("div", {
+          style: { display: "flex", alignItems: "baseline", gap: 6, marginBottom: 4, flexWrap: "wrap" }
+        },
+          /*#__PURE__*/React.createElement("span", { style: { fontSize: 14 } }, icon),
+          /*#__PURE__*/React.createElement("span", { style: { fontSize: 14, fontWeight: 700, color: "#fff" } }, item.title || "—"),
+          item.year && /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: "#777" } }, "(" + item.year + ")"),
+          item.author && /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, color: "#999" } }, "· " + item.author)
+        ),
+        item.rating && /*#__PURE__*/React.createElement("div", {
+          style: { fontSize: 10, color: accent, fontWeight: 700, marginBottom: 6 }
+        }, "★ " + item.rating),
+        item.insight && /*#__PURE__*/React.createElement("div", {
+          style: { fontSize: 12, color: "#bbb", lineHeight: 1.6, marginBottom: 6 }
+        }, item.insight),
+        item.takeaway && /*#__PURE__*/React.createElement("div", {
+          style: { fontSize: 11, color: accent, fontWeight: 600, lineHeight: 1.5, marginBottom: 4 }
+        }, "💡 " + item.takeaway),
+        item.where && /*#__PURE__*/React.createElement("div", {
+          style: { fontSize: 10, color: "#666" }
+        }, "▶ " + item.where)
+      );
+    };
+    return /*#__PURE__*/React.createElement("div", {
+      style: { background: "#111", borderRadius: 14, padding: "14px 16px", marginTop: 14 }
+    },
+      /*#__PURE__*/React.createElement("div", {
+        style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }
+      },
+        /*#__PURE__*/React.createElement("div", { style: { fontSize: 13, fontWeight: 600, color: "#ccc" } }, "🎬 이번주 인사이트 (영화·도서)"),
+        /*#__PURE__*/React.createElement("button", {
+          onClick: () => fetchWeeklyMedia(true),
+          disabled: weeklyMediaLoading,
+          style: { background: weeklyMediaLoading ? "#1a1a1a" : "rgba(0,200,5,0.14)", border: `1px solid ${weeklyMediaLoading ? "#333" : "#00c80555"}`, color: weeklyMediaLoading ? "#555" : "#00c805", fontSize: 11, fontWeight: 700, padding: "5px 12px", borderRadius: 8, cursor: weeklyMediaLoading ? "default" : "pointer", fontFamily: "inherit" }
+        }, weeklyMediaLoading ? "선정중..." : "↻ 새 추천")
+      ),
+      /*#__PURE__*/React.createElement("div", {
+        style: { fontSize: 10, color: "#555", marginBottom: 10 }
+      }, "2000년 이후 · 평가 우수작 중 투자 통찰을 주는 작품"),
+      weeklyMediaError && /*#__PURE__*/React.createElement("div", {
+        style: { fontSize: 12, color: R, padding: "8px 0" }
+      }, weeklyMediaError),
+      weeklyMediaLoading && !wm && /*#__PURE__*/React.createElement("div", {
+        style: { textAlign: "center", padding: "20px 0", color: "#555", fontSize: 12 }
+      }, "추천작 선정 중..."),
+      !weeklyMediaLoading && !wm && !weeklyMediaError && /*#__PURE__*/React.createElement("div", {
+        style: { textAlign: "center", padding: "20px 0", color: "#555", fontSize: 12 }
+      }, "'↻ 새 추천'을 눌러 이번주 영화·도서를 받아보세요"),
+      wm && Card("movie", "🎬", wm.movie, "#00b4d8"),
+      wm && Card("book", "📚", wm.book, "#ffd60a"),
+      wm && /*#__PURE__*/React.createElement("div", {
+        style: { fontSize: 10, color: "#444", marginTop: 4, textAlign: "right" }
+      }, wm.weekKey || "—", " · ", wm.generatedAt ? new Date(wm.generatedAt).toLocaleDateString("ko-KR") : "—")
     );
   })()), /*#__PURE__*/React.createElement("style", null, `
         @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.2}}
