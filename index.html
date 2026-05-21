@@ -1664,6 +1664,54 @@ function App() {
   });
   const [weeklyMediaLoading, setWeeklyMediaLoading] = useState(false);
   const [weeklyMediaError, setWeeklyMediaError] = useState("");
+  // ===== 영화·도서 라이브러리 (완료 기록 + 안 본 추천 리스트) =====
+  const [mediaLibrary, setMediaLibrary] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("media_library_v1") || "[]"); } catch (e) { return []; }
+  });
+  // 라이브러리 변경 시 localStorage 영속화
+  useEffect(() => {
+    try { localStorage.setItem("media_library_v1", JSON.stringify(mediaLibrary || [])); } catch (e) {}
+  }, [mediaLibrary]);
+  // 라이브러리에 항목 추가 (title+kind 기준 dedupe)
+  const addToMediaLibrary = useCallback((kind, item) => {
+    if (!item || !item.title) return;
+    setMediaLibrary(prev => {
+      const exists = (prev || []).some(x => x.kind === kind && x.title === item.title);
+      if (exists) return prev;
+      const entry = {
+        id: kind + "_" + item.title + "_" + (item.year || ""),
+        kind,
+        title: item.title,
+        originalTitle: item.originalTitle || "",
+        year: item.year || "",
+        author: item.author || "",
+        rating: item.rating || "",
+        insight: item.insight || "",
+        takeaway: item.takeaway || "",
+        where: item.where || "",
+        addedAt: new Date().toISOString(),
+        done: false,
+        doneAt: null
+      };
+      return [entry, ...(prev || [])];
+    });
+  }, []);
+  // 완료 토글
+  const toggleMediaDone = useCallback((id) => {
+    setMediaLibrary(prev => (prev || []).map(x =>
+      x.id === id ? { ...x, done: !x.done, doneAt: !x.done ? new Date().toISOString() : null } : x
+    ));
+  }, []);
+  // 라이브러리에서 제거
+  const removeFromMediaLibrary = useCallback((id) => {
+    setMediaLibrary(prev => (prev || []).filter(x => x.id !== id));
+  }, []);
+  // 새 주간 추천이 도착하면 라이브러리에 자동 추가 (안 본 추천으로)
+  useEffect(() => {
+    if (!weeklyMedia) return;
+    if (weeklyMedia.movie) addToMediaLibrary("movie", weeklyMedia.movie);
+    if (weeklyMedia.book) addToMediaLibrary("book", weeklyMedia.book);
+  }, [weeklyMedia, addToMediaLibrary]);
   // 회사 평가 (제로투원 6대 기준)
   const [companyQuery, setCompanyQuery] = useState("");
   const [companyAnalysis, setCompanyAnalysis] = useState(() => {
@@ -7237,8 +7285,10 @@ JSON 배열만 반환 (마크다운 금지):
     const wm = weeklyMedia;
     const Card = (kind, icon, item, accent) => {
       if (!item) return null;
+      const libItem = (mediaLibrary || []).find(x => x.kind === kind && x.title === item.title);
+      const done = libItem ? libItem.done : false;
       return /*#__PURE__*/React.createElement("div", {
-        style: { background: "#0d0d0d", border: "1px solid #1a1a1a", borderRadius: 12, padding: "12px 14px", marginBottom: 10, borderLeft: `3px solid ${accent}` }
+        style: { background: "#0d0d0d", border: "1px solid #1a1a1a", borderRadius: 12, padding: "12px 14px", marginBottom: 10, borderLeft: `3px solid ${done ? G : accent}` }
       },
         /*#__PURE__*/React.createElement("div", {
           style: { display: "flex", alignItems: "baseline", gap: 6, marginBottom: 4, flexWrap: "wrap" }
@@ -7258,8 +7308,18 @@ JSON 배열만 반환 (마크다운 금지):
           style: { fontSize: 11, color: accent, fontWeight: 600, lineHeight: 1.5, marginBottom: 4 }
         }, "💡 " + item.takeaway),
         item.where && /*#__PURE__*/React.createElement("div", {
-          style: { fontSize: 10, color: "#666" }
-        }, "▶ " + item.where)
+          style: { fontSize: 10, color: "#666", marginBottom: 8 }
+        }, "▶ " + item.where),
+        /*#__PURE__*/React.createElement("button", {
+          onClick: () => { if (libItem) toggleMediaDone(libItem.id); },
+          style: {
+            marginTop: 4, padding: "6px 12px",
+            background: done ? "rgba(0,200,5,0.18)" : "#1a1a1a",
+            border: `1px solid ${done ? "#00c805" : "#333"}`,
+            borderRadius: 8, color: done ? "#00c805" : "#999",
+            fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit"
+          }
+        }, done ? (kind === "movie" ? "✓ 시청 완료" : "✓ 독서 완료") : (kind === "movie" ? "🎬 봤어요" : "📖 읽었어요"))
       );
     };
     return /*#__PURE__*/React.createElement("div", {
@@ -7291,7 +7351,45 @@ JSON 배열만 반환 (마크다운 금지):
       wm && Card("book", "📚", wm.book, "#ffd60a"),
       wm && /*#__PURE__*/React.createElement("div", {
         style: { fontSize: 10, color: "#444", marginTop: 4, textAlign: "right" }
-      }, wm.weekKey || "—", " · ", wm.generatedAt ? new Date(wm.generatedAt).toLocaleDateString("ko-KR") : "—")
+      }, wm.weekKey || "—", " · ", wm.generatedAt ? new Date(wm.generatedAt).toLocaleDateString("ko-KR") : "—"),
+      // ===== 추천 리스트(안 본 것) + 완료 기록 =====
+      (() => {
+        const lib = mediaLibrary || [];
+        const toDo = lib.filter(x => !x.done);
+        const done = lib.filter(x => x.done);
+        const Row = (x, showDone) => /*#__PURE__*/React.createElement("div", {
+          key: x.id,
+          style: { display: "flex", alignItems: "center", gap: 8, padding: "8px 0", borderBottom: "1px solid #161616" }
+        },
+          /*#__PURE__*/React.createElement("span", { style: { fontSize: 13 } }, x.kind === "movie" ? "🎬" : "📚"),
+          /*#__PURE__*/React.createElement("div", { style: { flex: 1, minWidth: 0 } },
+            /*#__PURE__*/React.createElement("div", { style: { fontSize: 12, color: showDone ? "#777" : "#ddd", fontWeight: 600, textDecoration: showDone ? "line-through" : "none" } },
+              x.title, x.year ? /*#__PURE__*/React.createElement("span", { style: { color: "#666", fontWeight: 400 } }, " (" + x.year + ")") : null
+            ),
+            (x.author || x.rating) && /*#__PURE__*/React.createElement("div", { style: { fontSize: 10, color: "#666" } }, [x.author, x.rating].filter(Boolean).join(" · "))
+          ),
+          /*#__PURE__*/React.createElement("button", {
+            onClick: () => toggleMediaDone(x.id),
+            style: { background: showDone ? "#1a1a1a" : "rgba(0,200,5,0.14)", border: `1px solid ${showDone ? "#333" : "#00c80555"}`, borderRadius: 6, color: showDone ? "#888" : "#00c805", fontSize: 10, fontWeight: 700, padding: "3px 8px", cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" }
+          }, showDone ? "되돌리기" : "완료"),
+          /*#__PURE__*/React.createElement("button", {
+            onClick: () => removeFromMediaLibrary(x.id),
+            "aria-label": "삭제",
+            style: { background: "transparent", border: "none", color: "#555", fontSize: 13, cursor: "pointer", fontFamily: "inherit", padding: "2px 4px" }
+          }, "×")
+        );
+        if (lib.length === 0) return null;
+        return /*#__PURE__*/React.createElement("div", { style: { marginTop: 14 } },
+          // 추천 리스트 (안 본 것)
+          /*#__PURE__*/React.createElement("div", { style: { fontSize: 12, fontWeight: 700, color: "#ccc", marginBottom: 4 } }, "📋 안 본 추천 리스트 ", /*#__PURE__*/React.createElement("span", { style: { color: "#00c805" } }, toDo.length)),
+          toDo.length === 0
+            ? /*#__PURE__*/React.createElement("div", { style: { fontSize: 11, color: "#555", padding: "8px 0" } }, "모두 감상 완료! 🎉")
+            : toDo.map(x => Row(x, false)),
+          // 완료 기록
+          done.length > 0 && /*#__PURE__*/React.createElement("div", { style: { fontSize: 12, fontWeight: 700, color: "#777", marginTop: 14, marginBottom: 4 } }, "✅ 완료 기록 ", /*#__PURE__*/React.createElement("span", { style: { color: "#00c805" } }, done.length)),
+          done.map(x => Row(x, true))
+        );
+      })()
     );
   })()), /*#__PURE__*/React.createElement("style", null, `
         @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.2}}
