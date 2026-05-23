@@ -560,123 +560,123 @@ const {
 // 주가 매감도(price sensitivity) 높은 이슈만 필터 — 단순 일일 등락 기사는 제외
 // ==========================================================================
 window.__NEWS_DATA = {
-  lastUpdated: "2026-04-18T07:00:00+09:00",
-  source: "Yahoo Finance MCP + 한국경제·코인데스크·야후 교차검증",
+  lastUpdated: "2026-05-23T07:00:00+09:00",
+  source: "Yahoo Finance MCP + WebSearch 교차검증 (CNBC·Barrons·Motley Fool·247WallSt)",
   // ---------- 제로투원 5선 (피터 틸 독점 기준) ----------
   zeroStocks: [
-    { ticker:"PLTR", name:"팔란티어 테크놀로지스", sector:"AI 데이터분석", marketCap:"대형주",
-      currentPrice:146.39, targetPrice:205,
-      signal:"강력매수", zeroScore:94, monopoly:"독점기술",
-      moat:"미국 정부/국방·정보기관 AI OS(AIP) — 대체 불가 데이터 파이프라인",
-      why:"① 2026-04-16 모건스탠리 목표가 $205 재확인 (현재가 대비 +40%) ② 매출성장률 70% 유지 ③ 이란 긴장 고조로 미 정부·국방 AI 수요 스포트라이트 ④ 5월초 Q1 실적 가이던스 상향 기대",
-      risk:"Warren 상원의원의 빅테크 과세 발언 → 집단소송 노출 가능. 고밸류에이션(PSR~70배) 부담",
-      upside:"40%", verdict:"제로투원 만점. 희석 우려 없으면 최대 비중 유지 — 한국인 관점에선 USD 자산+AI 독점 더블 헤지" },
-    { ticker:"NVDA", name:"엔비디아", sector:"AI 반도체", marketCap:"초대형주",
-      currentPrice:184.38, targetPrice:230,
-      signal:"매수", zeroScore:90, monopoly:"독점기술",
-      moat:"CUDA 생태계 + Blackwell Ultra(B300) — 경쟁사 대비 성능·전력 효율 2세대 선행",
-      why:"① Nebius에 $2B 전략투자 + HGX B300 유럽 최초 배치 ② Meta와 $27B, MSFT와 $17.4B 대형 계약 체결 ③ Nokia와 AI-RAN 파트너십 확장 ④ 뉴클라우드(Neocloud) 8일 연속 상승 랠리 — AI 인프라 선순환",
-      risk:"수요 선반영에 따른 2027년 감속 우려, 중국 반도체 제재 변동성",
-      upside:"25%", verdict:"AI 무기고. 매 눌림목마다 분할매수 지속 권고" },
-    { ticker:"TSLA", name:"테슬라", sector:"전기차·자율주행", marketCap:"초대형주",
-      currentPrice:361.65, targetPrice:420,
-      signal:"보유", zeroScore:82, monopoly:"네트워크효과",
-      moat:"FSD 데이터 누적 거리 세계 1위 + 슈퍼차저망 — 후발주자가 따라올 수 없는 축적형 자산",
-      why:"① 4/22(수) Q1 2026 실적 발표 — 8주 연속 하락 되돌림 후 변곡점 ② Intel·xAI·SpaceX와 Terafab 반도체 동맹 — 미국 팹 내재화 ③ 로보택시 Austin 확장 — 레벨4 상용화 가시화",
-      risk:"실적 실망 시 $330 지지선 테스트. 중국 BYD 점유율 잠식 지속",
-      upside:"16%", verdict:"4/22 실적 이후 방향성 결정 — 분할매수 유지" },
-    { ticker:"POET", name:"포엣 테크놀로지스", sector:"광인터커넥트(Silicon Photonics)", marketCap:"소형주",
-      currentPrice:5.89, targetPrice:12,
-      signal:"매수", zeroScore:86, monopoly:"독점기술",
-      moat:"Optical Interposer™ — 단일 플랫폼에 전·광 모두 집적, Lightwave Logic과 함께 CPO(Co-Packaged Optics) 양대 후보",
-      why:"① Wolfpack 공매도 리포트 공격에도 주가 오히려 상승 — 기관 매집 확인 ② OFC 2026 전시회에서 800G/1.6T 제품 공개 ③ Lessengers·Lite-On과 AI 광통신 파트너십 ④ 엔비디아 B300/Rubin 광화 사이클에 핵심 수혜",
-      risk:"시총 <$500M 유동성 리스크. 상용 매출 가시화 지연 시 희석 가능",
-      upside:"104%", verdict:"하이리스크 하이리워드. 포트 5% 이내 배분이 정석" },
     { ticker:"IONQ", name:"아이온큐", sector:"양자컴퓨팅", marketCap:"중형주",
-      currentPrice:30.10, targetPrice:45,
-      signal:"매수", zeroScore:88, monopoly:"독점기술",
-      moat:"이온트랩 방식 + 최근 광집적 이온트랩(photonically interconnected trapped-ion) 상용화 — IBM 초전도 방식 대비 에러율 10배 우수",
-      why:"① DARPA 양자 네트워킹 계약 수주 ② 광 인터커넥트 기반 양자 네트워크 세계 최초 시연 ③ 한국 KIST·SK텔레콤과 양자키분배(QKD) 협력 논의 ④ 정부 Quantum Initiative 예산 확대 수혜",
-      risk:"Rep. Steube 의원 내부자거래 의혹 — 단기 센티먼트 부담. 상용화까지 5년 이상",
-      upside:"50%", verdict:"제로투원 전형. 성장 초입 — 장기 적립식 유효" }
+      currentPrice:63.64, targetPrice:100,
+      signal:"강력매수", zeroScore:92, monopoly:"독점기술",
+      moat:"이온트랩 방식 양자컴퓨터 성능 리더 + SkyWater 인수로 반도체 제조 내재화",
+      why:"① 미 연방정부 양자 $20억 투자 발표(5/21) — IONQ 직접 수혜 ② 주간 +23% 급등 ③ SkyWater 인수 주주 승인 완료 → 수직 통합 가속 ④ 애널리스트 강력매수(13명) 목표가 $100",
+      risk:"EBITDA 적자 지속, 상용화까지 3~5년, 공매도 잔고 22% 부담",
+      upside:"57%", verdict:"정부 전략 자산 지정 = 투자 안전망 형성. 적립식 핵심 보유" },
+    { ticker:"NVDA", name:"엔비디아", sector:"AI 반도체", marketCap:"초대형주",
+      currentPrice:215.33, targetPrice:294,
+      signal:"강력매수", zeroScore:95, monopoly:"독점기술",
+      moat:"CUDA 생태계 + Blackwell Ultra — 경쟁사 대비 2세대 선행, 데이터센터 매출 92%",
+      why:"① Q1 FY2027 EPS $1.87(예상 상회), 매출 $81.6B(+85% YoY) ② 데이터센터 $75.2B(전년비 2배) ③ Q2 가이던스 $89~93B ④ Jensen Huang '에이전틱 AI 수요 포물선 폭발'",
+      risk:"3분기 연속 어닝 후 주가 하락 패턴, 높아진 기대치",
+      upside:"37%", verdict:"실적 후 -2% 조정 = 최고의 매집 기회. 매 눌림목 분할매수" },
+    { ticker:"PLTR", name:"팔란티어 테크놀로지스", sector:"AI 데이터분석", marketCap:"대형주",
+      currentPrice:136.88, targetPrice:184,
+      signal:"매수", zeroScore:91, monopoly:"독점기술",
+      moat:"미국 정부·방산 AI OS(Gotham/AIP/Foundry) — 대체 불가 데이터 파이프라인",
+      why:"① 트럼프 대통령 직접 PLTR 매수 + Truth Social 칭찬(사상 첫 대통령 방산테크주 공개 지지) ② 매출 +84% YoY, 영업이익률 46% ③ 목표가 평균 $184(애널 27명)",
+      risk:"YTD -23%, ATH $207.5 대비 -35%. Cantor '밸류 너무 비쌈' 경고. PER 154x",
+      upside:"34%", verdict:"정치적 모멘텀보다 AIP 실적 드라이버 집중. 현 포지션 유지" },
+    { ticker:"TSLA", name:"테슬라", sector:"전기차·자율주행·에너지", marketCap:"초대형주",
+      currentPrice:426.01, targetPrice:450,
+      signal:"보유", zeroScore:83, monopoly:"네트워크효과",
+      moat:"FSD 데이터 누적 세계 1위 + 슈퍼차저망 + SpaceX 지분 1,900만주 보유",
+      why:"① 모델Y 2년 만에 가격 인상($1K) — 수요 강세 확인 ② FSD 중국 진출 팀 신규 채용 ③ SpaceX 6월 IPO로 보유 지분 가치 부각 ④ 에너지 저장 사업 고성장",
+      risk:"PER 384x(trailing) 고밸류, 순이익률 3.9%, BYD 중국 잠식 지속",
+      upside:"6%", verdict:"SpaceX IPO 전후 주가 재평가 가능. 장기 자율주행·로보틱스 스토리 유효" },
+    { ticker:"POET", name:"포엣 테크놀로지스", sector:"AI 광인터커넥트", marketCap:"소형주",
+      currentPrice:14.59, targetPrice:20,
+      signal:"보유·모니터링", zeroScore:72, monopoly:"독점기술",
+      moat:"Optical Interposer™ — AI 데이터센터용 전·광 통합 칩 플랫폼, Lumilens 계약 $50M+",
+      why:"① 웨이퍼 생산 2027년 10배 확대 계획 ② Q1 매출 +202% YoY ③ $4억 증자 완료로 자금 확보($3.13억 현금) ④ YTD +220%",
+      risk:"⚠️ 집단 소송 다수 제기(PFIC 미공개·기밀 위반), 고객 이탈, 애널 목표가 $8.2(현가 대비 -44%), 희석 페널티",
+      upside:"37%", verdict:"소송 해소 전까지 포지션 비중 축소 검토. Lumilens 마일스톤 실행 추적 필수" }
   ],
   // ---------- 섹터별 뉴스(주가 매감도 높은 이슈만) ----------
   sectors: {
     ai: {
       sector:"🤖 AI",
-      summary:"2026-04 현재 AI 인프라 투자 사이클 2번째 피크 국면. 엔비디아 중심 뉴클라우드(Nebius·CoreWeave·IREN) 급등, Meta·MSFT 메가 계약 연쇄 체결. 팔란티어는 미 정부 AI OS 독점으로 재평가 진행.",
+      summary:"2026-05 NVDA Q1 FY2027 대형 어닝 비트(매출 $81.6B, +85% YoY). 에이전틱 AI 수요 폭발로 데이터센터 매출 전체의 92%. PLTR은 트럼프 직접 매수 모멘텀, 밸류에이션 논쟁 지속.",
       news:[
-        { title:"Nebius, NVDA HGX B300 유럽 최초 배치 — Meta $27B·MSFT $17.4B 계약",
-          detail:"Nebius 그룹이 NVIDIA HGX B300 Blackwell Ultra GPU 클러스터를 유럽 최초로 상용 배치. NVDA는 $2B 전략 투자 단행. 2026년 ARR(연환산 매출) 전년 대비 7배 증가 전망 — AI 인프라 수요 여전히 공급 부족.",
-          impact:"긍정적", stocks:["NVDA","NBIS","META","MSFT"] },
-        { title:"팔란티어, 모건스탠리 목표가 $205 재확인 — 실적 가이던스 상향 기대",
-          detail:"2026-04-16 모건스탠리는 동등비중(Equal-Weight)이지만 목표가 $205 유지. 현재가 $146 대비 +40% 상승여력. 2월 Q4 실적 이후 일관된 뷰.",
-          impact:"긍정적", stocks:["PLTR"] },
-        { title:"Dan Ives '2026 Top AI 5종목' — NVDA 재선정",
-          detail:"Wedbush의 Dan Ives가 2026년 AI 천재주 5선에 NVDA를 재포함. B300 출하·AI 에이전트 상용화가 하반기 촉매.",
-          impact:"긍정적", stocks:["NVDA"] }
+        { title:"NVDA Q1 FY2027 어닝 비트 — 매출 $81.6B, 에이전틱 AI 수요 포물선",
+          detail:"EPS $1.87(예상 $1.78 상회), 매출 $81.6B(예상 $79.2B 상회, +85% YoY). 데이터센터 $75.2B(전체 92%). Jensen Huang '수요가 포물선'. Q2 가이던스 $89~93B. 배당 $0.25 인상. 주가는 '어닝 후 하락' 패턴 반복.",
+          impact:"긍정적", stocks:["NVDA"] },
+        { title:"트럼프, PLTR 매수 후 Truth Social 공개 칭찬 — 이해충돌 논란",
+          detail:"정부 윤리위 공시: 트럼프가 PLTR 주식 매수 수 주 후 공개 칭찬. 사상 첫 현직 미국 대통령 방산 테크주 지지. 단기 모멘텀이나 거버넌스 리스크 동반.",
+          impact:"중립", stocks:["PLTR"] },
+        { title:"소프트웨어주 반등 — Palo Alto Networks YTD +41% vs PLTR -23%",
+          detail:"Jefferies 애널리스트 Brent Thill '소프트웨어 과매도 복구 국면'. PANW·Salesforce 반등, PLTR은 밸류에이션 부담으로 지연 회복.",
+          impact:"중립", stocks:["PLTR","PANW"] }
       ],
-      outlook:"AI 인프라 → AI 에이전트/응용으로 자금 로테이션 초입. NVDA·PLTR·Nebius 트리오 주도 지속" },
+      outlook:"에이전틱 AI 인프라 수요 사이클 지속. NVDA 어닝 후 조정 = 매집 기회. PLTR 장기 보유 유효" },
     space: {
-      sector:"🚀 우주",
-      summary:"Golden Dome(미 본토 미사일 방어) 예산 통과로 로켓랩·LMT 수혜. Rocket Lab의 Mynaric AG 인수로 유럽 광통신 위성 자산 확보.",
+      sector:"🚀 우주·SpaceX",
+      summary:"SpaceX 6월 사상 최대 IPO 추진. Starship Pez Dispenser 위성 배포 테스트 성공. 테슬라 SpaceX 지분 1,900만주 보유 — 간접 익스포저 부각.",
       news:[
-        { title:"Rocket Lab, Mynaric AG 인수 — 유럽 광통신 위성 진출",
-          detail:"RKLB가 독일 Mynaric(광통신 단말기 제조) 인수 발표. Neutron 로켓 + 위성 레이저 통신으로 수직계열화. Roth Capital 목표가 상향 러시.",
-          impact:"긍정적", stocks:["RKLB"] },
-        { title:"Golden Dome 예산 통과 — 다년 조달 가시화",
-          detail:"미 의회가 'Golden Dome' 미사일 방어망 다년 예산 승인. 센서·요격체·우주 레이어 3분할 발주 예상 — LMT, RKLB, LHX 수혜.",
-          impact:"긍정적", stocks:["LMT","RKLB","LHX"] },
-        { title:"NASA, 민간 우주정거장 계약 가속",
-          detail:"ISS 퇴역 준비 단계 — Axiom, Voyager, Vast에 분산 계약. 공급망에 RKLB·PL 포함.",
-          impact:"긍정적", stocks:["RKLB"] }
+        { title:"SpaceX, 6월 IPO — 사상 최대 조달 목표, Elon '소매 투자자도 참여 가능'",
+          detail:"SpaceX가 IPO 등록 공시. 6월 상장 목표, 사상 최대 규모 조달. 머스크가 소매 투자자 참여 독려. Tesla-SpaceX 전략 협업 예정. 단, 공모 직후 과열 주의.",
+          impact:"긍정적", stocks:["TSLA"] },
+        { title:"Starship, Pez Dispenser 방식 위성 군집 배포 테스트 성공",
+          detail:"Starship이 Pez 과자통 방식으로 다수 위성 동시 배포 테스트 성공 — 위성 군집 배포 비용 혁신. 재사용 로켓 경쟁력 재확인.",
+          impact:"긍정적", stocks:["TSLA"] },
+        { title:"NASA 달기지 계획 발표 — 머스크 '어썸' 지지",
+          detail:"NASA가 월면 기지 계획 구체화. 머스크 공개 지지. Artemis 미션 Starship 연계 — 우주 인프라 생태계 확장.",
+          impact:"긍정적", stocks:["TSLA"] }
       ],
-      outlook:"2026 하반기 Neutron 첫 발사가 RKLB 리레이팅 촉매" },
+      outlook:"SpaceX IPO = 2026년 최대 이벤트. TSLA 보유자는 간접 수혜. 공모 이후 30~60일 조정 후 진입 전략 권고" },
     bio: {
       sector:"🧬 바이오",
-      summary:"Moderna 플루 백신 FDA 신속심사(8월 결정) + Kailera 비만약 IPO($625M)로 섹터 심리 개선. 단, 대형주 조정 지속.",
+      summary:"양자컴퓨팅 + 바이오 교차점 부각: Amgen 지원 양자 기업 IPO 추진. 기존 GLP-1·mRNA 섹터는 안정적 성장 지속.",
       news:[
-        { title:"Moderna 플루 백신 FDA 신속심사 — 8월 결정",
-          detail:"MRNA-1010(독감) 신속심사 지정, 2026-08 FDA 결정 예정. 5/1 Q1 실적 때 상업화 로드맵 공개. BoA는 국제시장을 핵심 성장동력으로 지목.",
-          impact:"긍정적", stocks:["MRNA"] },
-        { title:"Kailera, $625M IPO — 비만약 섹터 2026 최대 상장",
-          detail:"중국 Hengrui에서 라이선스인한 경구 GLP-1 비만약 Ribupatide 개발사. Novo Nordisk·Lilly 과점 체제에 신규 경쟁자 진입 — 기존 주 멀티플 부담.",
-          impact:"중립", stocks:["LLY","NVO","MRNA"] },
-        { title:"Moderna, RSV 백신 3상 긍정적 데이터",
-          detail:"mRESVIA 장기 데이터 발표 — 면역 반응·안전성 양호. 코로나 의존도 완화 스토리 진행.",
-          impact:"긍정적", stocks:["MRNA"] }
+        { title:"Amgen 지원 양자컴퓨팅 기업, 바이오 IPO 계획",
+          detail:"양자컴퓨팅을 신약 개발에 적용하는 기업이 IPO 준비 중. 바이오-양자 교차 섹터 투자 기회 부상. Amgen이 '기술 리더, 특출한 플랫폼'으로 평가.",
+          impact:"긍정적", stocks:["IONQ"] },
+        { title:"GLP-1 비만약 시장 2030년 $1.5조 전망 — 경쟁 심화",
+          detail:"Novo Nordisk·Lilly 양강 체제에 신규 경쟁자 진입 지속. 그러나 전체 시장 파이 급성장으로 선두 주자도 공존 성장 가능.",
+          impact:"중립", stocks:[] },
+        { title:"mRNA 플랫폼 암 백신 임상 가속",
+          detail:"Moderna/BioNTech의 mRNA 기반 개인 맞춤형 암 백신 임상 2/3상 진입. NVDA AI 칩이 신약 설계에 활용되는 AI-바이오 융합 본격화.",
+          impact:"긍정적", stocks:["NVDA","MRNA"] }
       ],
-      outlook:"GLP-1 비만약·mRNA 플랫폼 2축. 5/1 MRNA 실적이 단기 변곡점" },
+      outlook:"바이오-AI-양자 3중 교차 섹터 부상. IONQ의 바이오 응용은 장기 카탈리스트" },
     blockchain: {
-      sector:"⛓️ 블록체인",
-      summary:"⚠️ 써클(CRCL) $280M Drift 해킹 집단소송 리스크 부각 — USDC 브랜드 신뢰 타격. 반면 Schwab의 크립토 진출은 제도권 수용 확대 신호.",
+      sector:"⛓️ 블록체인·스테이블코인",
+      summary:"써클(CRCL) NYSE 상장 완료, CLARITY Act 타협안으로 +20% 급등. Meta가 USDC를 크리에이터 페이먼트에 채택. Coinbase는 인력 14% 감원, SEC 토큰화 주식 제안 연기.",
       news:[
-        { title:"Circle(CRCL) 집단소송 피소 — $285M Drift Protocol 해킹 방치 혐의",
-          detail:"2026-04-14 매사추세츠 연방법원에 원고 Joshua McCollum 명의로 집단소송. 북한 Lazarus 추정 해커가 Circle CCTP를 통해 $230M USDC 이동하는 동안 Circle이 동결 조치를 하지 않았다는 혐의. Circle은 '법원 명령 없는 자의적 동결은 도덕적 딜레마'라며 방어. 코인데스크 한국어판도 동일 보도.",
-          impact:"부정적", stocks:["CRCL"] },
-        { title:"Charles Schwab, 크립토 거래 정식 진출",
-          detail:"Schwab이 BTC·ETH 현물 거래 개시 발표. 전통 자산운용사의 진입 → 스테이블코인 유통량 확대 수혜.",
-          impact:"긍정적", stocks:["CRCL","COIN"] },
-        { title:"Tether, Drift에 USDT 유동성 긴급 공급",
-          detail:"Drift 해킹 이후 Tether가 지원 발표 — USDC vs USDT 시장점유율 재편 가능성.",
-          impact:"부정적", stocks:["CRCL"] }
+        { title:"CRCL, CLARITY Act 타협안 통과로 +20% 급등 — Meta USDC 채택",
+          detail:"상원 Tillis-Alsobrooks 스테이블코인 수익 타협안. 은행 예금 등가 수익 금지, '선의 활동'은 허용. USDC가 최대 수혜. Meta(인스타그램)가 크리에이터 페이먼트에 USDC 공식 채택. Circle 내부 재무 $6,800만 USDC로 집행.",
+          impact:"긍정적", stocks:["CRCL"] },
+        { title:"Coinbase, 인력 14% 감원(약 700명) — AI 전환 가속",
+          detail:"AI 기반 업무 자동화로 인력 효율화. 비용 절감 → 중장기 수익성 개선. 단기 주가 -4.4%.",
+          impact:"중립", stocks:["COIN"] },
+        { title:"SEC, 토큰화 주식 거래 제안 연기 — 크립토 거래소 하락",
+          detail:"암호화폐 기업의 토큰화 주식 거래 허용 규칙 제안이 반대 여론으로 연기. Coinbase '에브리싱 익스체인지' 비전 실현 지연.",
+          impact:"부정적", stocks:["COIN"] }
       ],
-      outlook:"CRCL 소송 장기화 리스크 주시. 반면 스테이블코인 법제화(GENIUS Act) 가속은 구조적 호재" },
+      outlook:"CRCL = 스테이블코인 규제 수혜 1순위. COIN은 단기 역풍이나 장기 크립토 인프라 가치 유효" },
     quantum: {
-      sector:"⚛️ 양자",
-      summary:"IonQ의 광집적 이온트랩 상용화가 양자 네트워킹 시대 개막. DARPA 예산 확대, 한국 KIST·SKT와도 QKD 협력 논의.",
+      sector:"⚛️ 양자컴퓨팅",
+      summary:"이번 주 최대 이슈: 미 상무부 $20억 연방 양자 인센티브 발표. IonQ 주간 +23% 폭등. 2026년 신규 상장 Infleqtion·Xanadu·Horizon으로 양자 IPO 시대 개막.",
       news:[
-        { title:"IonQ, 광집적 이온트랩(Photonic Trapped-Ion) 세계 최초 시연",
-          detail:"이온트랩 모듈을 광섬유로 연결 — 분산형 양자컴퓨팅의 핵심 돌파구. 경쟁사 IBM(초전도)·PsiQuantum(광자) 대비 에러율 10배 우위.",
+        { title:"미 연방정부, CHIPS법 기반 양자 9개사에 $20억 인센티브 발표",
+          detail:"상무부가 D-Wave($1억 LoI+지분), IonQ 포함 9개 양자 기업에 총 $20억 지원. 정부가 양자를 전략 자산으로 지정. D-Wave +13%, IonQ +12.3%(목) → +8%(금), Rigetti +17%, QUBT +14%.",
           impact:"긍정적", stocks:["IONQ"] },
-        { title:"DARPA 양자 네트워킹 계약 IonQ 수주",
-          detail:"미 국방성이 양자 네트워킹 1차 계약자로 IonQ 선정. 2026~2029 다년 예산 확보 — 매출 가시성 개선.",
-          impact:"긍정적", stocks:["IONQ"] },
-        { title:"Rep. Steube 내부자거래 의혹 — IONQ 단기 부담",
-          detail:"하원의원 Steube가 DARPA 발표 직전 IONQ 매수 — 조사 진행. 단기 센티먼트 부담이나 펀더멘털과 무관.",
-          impact:"부정적", stocks:["IONQ"] }
+        { title:"Infleqtion(INFQ) 상장 — 중성원자 양자컴퓨팅 최초 순수 상장사",
+          detail:"2026-02-17 $5.5억 IPO. 중성원자 방식 최초 공개. 2025년 매출 $3,250만, 2026년 $4,000만 전망. 미 상무부 양자 $20억 수혜 기업.",
+          impact:"긍정적", stocks:["INFQ"] },
+        { title:"Xanadu(XNDU) 상장 — 포토닉 양자컴퓨팅 최초 순수 상장사",
+          detail:"2026-03-27 IPO. 실리콘 포토닉스 기반 양자컴퓨팅. 상온 작동 + 기존 반도체 팹 활용 양산 경로. 2025년 매출 $460만 (+188% YoY). POET 보유자의 광학 상방 베팅 가능.",
+          impact:"긍정적", stocks:["XNDU"] }
       ],
-      outlook:"상용화 5~7년 시계. 모멘텀 구간 진입 — 적립식 유효" },
+      outlook:"양자 섹터 정부 $20억 지원 = 판 바뀜. IONQ 핵심 보유, INFQ·XNDU 소액 분산 추가 고려" },
     energy: {
       sector:"⚡ 에너지",
       summary:"중국의 솔라 패널 수출 제한 검토 — 퍼스트솔라는 호재, Enphase·SEDG는 중립~부정적. Barclays는 ENPH 목표가 $4 인하.",
@@ -711,41 +711,41 @@ window.__NEWS_DATA = {
   // ---------- 개별 종목 분석 프리로드(자주 조회되는 티커) ----------
   tickerAnalysis: {
     PLTR: { ticker:"PLTR", name:"팔란티어", sector:"AI 데이터", marketCap:"대형주",
-      currentPrice:146.39, targetPrice:205, signal:"강력매수", zeroScore:94,
-      monopoly:"독점기술", moat:"미 정부·국방 AI OS 독점 — 대체 불가",
-      why:"모건스탠리 목표가 $205 재확인(4/16), 매출 +70%, 이란 긴장 수혜",
-      risk:"고밸류(PSR 70배), Warren 과세 리스크", upside:"40%",
-      verdict:"비중 유지 — 한국인 최선호주" },
+      currentPrice:136.88, targetPrice:184, signal:"매수", zeroScore:91,
+      monopoly:"독점기술", moat:"미 정부·국방 AI OS(Gotham/AIP/Foundry) — 대체 불가",
+      why:"트럼프 직접 매수+Truth Social 칭찬, 매출 +84% YoY, 영업이익률 46%",
+      risk:"YTD -23%, ATH -35%, Cantor '밸류 너무 비쌈', PER 154x", upside:"34%",
+      verdict:"AIP 실적 드라이버 추적. 현 포지션 유지" },
     NVDA: { ticker:"NVDA", name:"엔비디아", sector:"AI 반도체", marketCap:"초대형주",
-      currentPrice:184.38, targetPrice:230, signal:"매수", zeroScore:90,
-      monopoly:"독점기술", moat:"CUDA + Blackwell Ultra 2세대 선행",
-      why:"Nebius $2B 투자, Meta $27B·MSFT $17.4B 메가 계약, Nokia AI-RAN",
-      risk:"2027 수요 감속, 중국 제재", upside:"25%",
-      verdict:"매 눌림목 분할매수" },
-    TSLA: { ticker:"TSLA", name:"테슬라", sector:"전기차", marketCap:"초대형주",
-      currentPrice:361.65, targetPrice:420, signal:"보유", zeroScore:82,
-      monopoly:"네트워크효과", moat:"FSD 누적 데이터 + 슈퍼차저망",
-      why:"4/22 Q1 실적, Terafab 반도체 동맹, 로보택시 Austin 확장",
-      risk:"중국 BYD 점유율 잠식, $330 지지선", upside:"16%",
-      verdict:"실적 발표 후 방향성 확인" },
-    POET: { ticker:"POET", name:"포엣 테크", sector:"광인터커넥트", marketCap:"소형주",
-      currentPrice:5.89, targetPrice:12, signal:"매수", zeroScore:86,
-      monopoly:"독점기술", moat:"Optical Interposer™ 특허",
-      why:"Wolfpack 공매도에도 상승, OFC 2026 제품 공개, Lite-On 파트너십",
-      risk:"유동성, 상용 매출 지연 희석", upside:"104%",
-      verdict:"포트 5% 이내 하이리스크 배분" },
+      currentPrice:215.33, targetPrice:294, signal:"강력매수", zeroScore:95,
+      monopoly:"독점기술", moat:"CUDA 생태계 + Blackwell Ultra + 데이터센터 92% 비중",
+      why:"Q1 매출 $81.6B(+85%YoY), EPS $1.87 상회, Q2 가이던스 $89~93B, 배당 인상",
+      risk:"3분기 연속 어닝 후 하락 패턴, 기대치 과열", upside:"37%",
+      verdict:"어닝 후 -2% = 매집 기회. 매 눌림목 분할매수" },
+    TSLA: { ticker:"TSLA", name:"테슬라", sector:"전기차·자율주행", marketCap:"초대형주",
+      currentPrice:426.01, targetPrice:450, signal:"보유", zeroScore:83,
+      monopoly:"네트워크효과", moat:"FSD 데이터 누적 + SpaceX 지분 1,900만주 보유",
+      why:"모델Y 2년 만에 가격 인상, FSD 중국 진출, SpaceX 6월 IPO 간접 수혜",
+      risk:"PER 384x, 순이익률 3.9%, BYD 점유율 잠식", upside:"6%",
+      verdict:"SpaceX IPO 전후 재평가. 장기 자율주행 스토리 유효" },
+    POET: { ticker:"POET", name:"포엣 테크", sector:"AI 광인터커넥트", marketCap:"소형주",
+      currentPrice:14.59, targetPrice:20, signal:"보유·모니터링", zeroScore:72,
+      monopoly:"독점기술", moat:"Optical Interposer™ — Lumilens 계약 $50M+",
+      why:"Q1 매출 +202%, 웨이퍼 생산 10배 확대 계획, $4억 증자 완료",
+      risk:"⚠️ 집단 소송 다수(PFIC 미공개·기밀 위반), 고객 이탈, 애널 목표가 $8.2", upside:"37%",
+      verdict:"소송 해소 전까지 포지션 비중 축소 검토 필요" },
     CRCL: { ticker:"CRCL", name:"써클", sector:"스테이블코인", marketCap:"중형주",
-      currentPrice:94.12, targetPrice:110, signal:"매도검토", zeroScore:65,
-      monopoly:"브랜드독점", moat:"USDC 브랜드 + 규제 친화",
-      why:"Schwab 크립토 진출 제도권 수용, GENIUS Act 수혜",
-      risk:"⚠️ 4/14 Drift $285M 해킹 집단소송 피소 — 신뢰도 타격, Tether 점유율 잠식",
-      upside:"17%", verdict:"소송 추이 모니터링. 단기 축소 고려" },
-    IONQ: { ticker:"IONQ", name:"아이온큐", sector:"양자", marketCap:"중형주",
-      currentPrice:30.10, targetPrice:45, signal:"매수", zeroScore:88,
-      monopoly:"독점기술", moat:"광집적 이온트랩 세계 최초",
-      why:"DARPA 계약, 양자 네트워킹 시연, 한국 KIST·SKT 협력",
-      risk:"Steube 의원 내부자거래 의혹, 상용화 5년+", upside:"50%",
-      verdict:"적립식 유효" },
+      currentPrice:null, targetPrice:null, signal:"매수", zeroScore:80,
+      monopoly:"브랜드독점", moat:"USDC — 규제 친화 최대 스테이블코인, Meta·Circle 파트너십",
+      why:"CLARITY Act 통과 +20% 급등, Meta USDC 크리에이터 페이먼트 채택, NYSE 상장 완료",
+      risk:"스테이블코인 금리 규제 불확실성, Tether USDT와 점유율 경쟁",
+      upside:"구조적 성장", verdict:"규제 수혜 최대. COIN보다 우선 집중" },
+    IONQ: { ticker:"IONQ", name:"아이온큐", sector:"양자컴퓨팅", marketCap:"중형주",
+      currentPrice:63.64, targetPrice:100, signal:"강력매수", zeroScore:92,
+      monopoly:"독점기술", moat:"이온트랩 + SkyWater 수직 통합 + 정부 전략 자산",
+      why:"정부 $20억 양자 지원 직접 수혜, 주간 +23%, SkyWater 주주 승인, 신규 연구소",
+      risk:"공매도 잔고 22%, EBITDA 적자, 상용화 3~5년", upside:"57%",
+      verdict:"정부 지원 = 투자 안전망. 현재 과열 — $55~60 조정 구간 분할 매수 대기" },
     TSL3: { ticker:"TSL3", name:"테슬라 3X ETP", sector:"레버리지 ETF", marketCap:"-",
       currentPrice:10.09, targetPrice:12, signal:"매도검토", zeroScore:30,
       monopoly:"-", moat:"없음 — 파생 레버리지 상품",
@@ -755,8 +755,8 @@ window.__NEWS_DATA = {
   },
   // ---------- 시나리오 근거(보수/중립/낙관) — 월간 갱신 ----------
   scenarioRationale: {
-    monthTag: "2026-04",
-    lastUpdated: "2026-04-18",
+    monthTag: "2026-05",
+    lastUpdated: "2026-05-23",
     conservative: {
       headline: "관세·금리 동결 장기화 + AI 투자 과열 조정",
       bullets: [
@@ -2129,28 +2129,26 @@ function App() {
       const data = await callClaude({
         model: "claude-haiku-4-5-20251001",
         max_tokens: 800,
-        system: `이미지(증권사 잔고 화면)에서 주식 종목을 추출해 JSON 배열로만 반환하세요.
-형식: [{"ticker":"PLTR","name":"팔란티어","shares":3300,"avgPrice":80.53,"price":154.87,"totalCost":265756,"sector":"AI 데이터","currency":"USD"}]
+        system: `당신은 한국·미국 증권사 "잔고/손익" 화면을 읽는 OCR 전문가입니다. 이미지에서 보유 주식을 추출해 JSON 배열로만 반환하세요.
+형식: [{"ticker":"PLTR","name":"팔란티어","shares":3000,"avgPrice":0,"price":0,"totalCost":0,"marketValue":410640,"pnl":169043.35,"returnPct":69.96,"sector":"AI 데이터","currency":"USD"}]
 
-각 필드 (증권사 화면 용어 매핑):
-- ticker: 영문 대문자 미국 티커 (종목 코드)
-- shares: 보유수량 / 매입수량 (정수)
-- avgPrice: 매입단가 / 평단가 / 평균단가 / 매입평균가 — 반드시 "1주당" 매입 가격 ★최우선 추출
-- price: 현재가 / 현재가격 — 반드시 "1주당" 현재 가격
-- totalCost: 매입금액 / 매입원금 / 투자원금 (총액). 화면에 보이면 채우고, 없으면 0
-- sector: 간단한 한글 업종 (추정 가능)
-- currency: "USD" 또는 "KRW"
+추출 필드:
+- ticker: 영문 대문자 미국 티커(종목코드). 예: PLTR, NVDA, TSLA
+- shares: 보유수량(정수). ★평가금액과 헷갈리지 마세요 — 보유수량은 보통 깔끔한 정수, 평가금액은 .0000 같은 소수가 붙은 큰 값.
+- marketValue: "평가금액"(그 종목의 현재 총 평가액 = 현재가×수량). 보이면 채우고 없으면 0.
+- pnl: "평가손익"/"손익"(그 종목의 총 손익액, 이익 +, 손실 -). 보이면 채우고 없으면 null.
+- returnPct: "수익률" 퍼센트 숫자만(예: 69.96, -1.07). 보이면 채우고 없으면 null.
+- avgPrice: "매입단가"/"평단가"/"매입평균가"처럼 "1주당" 매입가가 명시된 컬럼이 있을 때만 그 값. 없으면 반드시 0.
+- price: "현재가"처럼 "1주당" 현재가가 명시된 컬럼이 있을 때만. 없으면 0.
+- totalCost: "매입금액"/"매입원금"/"투자원금"처럼 명시된 총 매입액. 없으면 0.
+- sector: 간단한 한글 업종(추정 가능). currency: "USD" 또는 "KRW".
 
-⚠️ 가장 중요한 구분:
-- avgPrice(평단가)와 price(현재가)는 절대 총액이 아니라 "1주당 단가"입니다.
-- totalCost(매입금액)는 총액(= 평단가 × 수량)입니다.
-- 평단가를 못 찾겠으면 avgPrice를 0으로 두고 totalCost만 채우세요.
+★★★ 절대 혼동 금지 (가장 흔한 오류):
+- "평가손익"(손익액)은 1주당 매입단가가 아닙니다. 절대 avgPrice에 넣지 마세요 → avgPrice=0.
+- "평가금액"(총 평가액)은 1주당 현재가도 매입금액도 아닙니다 → marketValue에만 넣고 price/totalCost=0.
+- 한국 증권사 "해외주식 잔고/손익" 화면은 보통 [종목 | 평가손익+수익률 | 보유수량+평가금액] 구조라 1주당 단가가 없습니다. 이때는 avgPrice=0, price=0, totalCost=0 으로 두고 marketValue·pnl·returnPct만 채우세요. 1주당 단가는 클라이언트가 계산합니다.
 
-⚠️ 통화 판별:
-- "$" 또는 소수점 단가(예: 154.87) → "USD"
-- "원"·"₩" 또는 큰 정수 단가(예: 215,000) → "KRW" (한국 증권사)
-- 모든 숫자는 화면 단위 그대로 (변환 금지 — 클라이언트가 환산).
-
+통화: "$"·소수점값 → "USD". "원"·"₩" → "KRW". 숫자는 화면 그대로(변환 금지).
 JSON 배열 하나만, 마크다운/설명 금지. 종목 없으면 [].`,
         messages: [{
           role: "user",
@@ -2185,23 +2183,42 @@ JSON 배열 하나만, 마크다운/설명 금지. 종목 없으면 [].`,
         .map((s, i) => {
           const isKrw = (s.currency || "").toString().toUpperCase() === "KRW";
           const sh = Number(s.shares) || 0;
-          const avgP = Number(s.avgPrice) || 0;       // 평단가 (1주당 매입가)
-          const totalC = Number(s.totalCost) || 0;     // 매입금액 (총액)
-          const curP = Number(s.price) || 0;           // 현재가 (1주당)
-          // costBasis(총 매수원가) 계산 우선순위:
-          //  ① 평단가×수량 (가장 신뢰) ② 매입금액 총액 ③ 현재가×수량(본전 가정)
-          let cost = avgP > 0 && sh > 0 ? avgP * sh : (totalC > 0 ? totalC : curP * sh);
+          const avgP = Number(s.avgPrice) || 0;        // 1주당 매입단가 (명시된 경우만)
+          const totalC = Number(s.totalCost) || 0;     // 매입금액 총액 (명시된 경우만)
+          const curP = Number(s.price) || 0;           // 1주당 현재가 (명시된 경우만)
+          const mktV = Number(s.marketValue) || 0;     // 평가금액 (총 평가액)
+          const pnlV = (s.pnl == null || s.pnl === "") ? null : Number(s.pnl);            // 평가손익(총액, +/-)
+          const retP = (s.returnPct == null || s.returnPct === "") ? null : Number(s.returnPct); // 수익률 %
+          // ===== 총 매수원가(costBasis): 화면 값 중 신뢰도 높은 순 =====
+          //  ① 매입금액(총액) 명시  ② 평단가×수량  ③ 평가금액−평가손익  ④ 평가금액÷(1+수익률)  ⑤ 현재가×수량(본전)
+          let cost = 0;
+          if (totalC > 0) {
+            cost = totalC;
+          } else if (avgP > 0 && sh > 0) {
+            cost = avgP * sh;
+          } else if (mktV > 0 && pnlV !== null && isFinite(pnlV)) {
+            cost = mktV - pnlV;
+          } else if (mktV > 0 && retP !== null && isFinite(retP) && retP > -100) {
+            cost = mktV / (1 + retP / 100);
+          } else {
+            cost = curP * sh;
+          }
+          if (!(cost > 0)) cost = curP * sh;            // 안전망
+          // 1주당 현재가: 명시값 우선, 없으면 평가금액÷수량
+          let priceVal = curP > 0 ? curP : (mktV > 0 && sh > 0 ? mktV / sh : 0);
+          // KRW 인식분은 USD 환산
+          const costUsd  = isKrw ? cost / krwRate : cost;
+          const priceUsd = isKrw ? priceVal / krwRate : priceVal;
           return {
             id: Date.now() + i,
             ticker: String(s.ticker).toUpperCase().trim(),
             name: (s.name || s.ticker || "").toString().trim(),
             shares: sh,
-            // KRW로 인식된 경우 USD 환산
-            costBasis: isKrw ? cost / krwRate : cost,
-            price: isKrw ? curP / krwRate : curP,
-            avgPrice: isKrw ? (avgP / krwRate) : avgP,  // 평단가 보존 (검증/표시용)
+            costBasis: costUsd,
+            price: priceUsd,
+            avgPrice: sh > 0 ? costUsd / sh : 0,        // 1주당 매입가 = 총원가/수량 (표시/검증용)
             sector: (s.sector || "기타").toString().trim(),
-            _ocrCurrency: s.currency || "USD"  // 디버깅용
+            _ocrCurrency: s.currency || "USD"
           };
         })
         .filter(s => s.ticker && s.shares > 0);
