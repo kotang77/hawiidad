@@ -560,7 +560,7 @@ const {
 // 주가 매감도(price sensitivity) 높은 이슈만 필터 — 단순 일일 등락 기사는 제외
 // ==========================================================================
 window.__NEWS_DATA = {
-  lastUpdated: "2026-05-23T07:00:00+09:00",
+  lastUpdated: "2026-05-25T07:00:00+09:00",
   source: "Yahoo Finance MCP + WebSearch 교차검증 (CNBC·Barrons·Motley Fool·247WallSt)",
   // ---------- 제로투원 5선 (피터 틸 독점 기준) ----------
   zeroStocks: [
@@ -756,7 +756,7 @@ window.__NEWS_DATA = {
   // ---------- 시나리오 근거(보수/중립/낙관) — 월간 갱신 ----------
   scenarioRationale: {
     monthTag: "2026-05",
-    lastUpdated: "2026-05-23",
+    lastUpdated: "2026-05-25",
     conservative: {
       headline: "관세·금리 동결 장기화 + AI 투자 과열 조정",
       bullets: [
@@ -844,83 +844,83 @@ window.__NEWS_DATA = {
   // date ISO / importance: high|medium|low / source: 출처명
   stockNews: {
     PLTR: [
+      { date:"2026-05-22", importance:"high", title:"PLTR Q1 2026: 매출 +85% YoY, 순이익 4배 — 2026 가이던스 $7.65B(+71%)",
+        detail:"Q1 매출 $1.63B(예상 $1.54B 상회), EPS $0.33(예상 $0.28 상회). 순이익 $870.5M(전년 $214M의 4배). 2026 가이던스 $7.65~7.66B(컨센서스 $7.27B 상회). CEO Karp '2027년 미국 사업 다시 2배'. 6일 연속 상승 후 소폭 조정.",
+        source:"CNBC / Palantir IR (5/4 발표)" },
+      { date:"2026-05-22", importance:"medium", title:"PLTR, MARS 인텔리전스 시스템 입찰 제외에 항의 제기",
+        detail:"다중 수십억 달러 규모 MARS 현대화 프로젝트 입찰 제외에 항의. PLTR은 '상업 솔루션이 세금 절약'이라며 납세자 논리 앞세워 재심의 요청.",
+        source:"GovExec / Reuters (5/22)" },
       { date:"2026-04-18", importance:"high", title:"Morgan Stanley $205 목표가 재확인 — Q1 실적 가이던스 상향 기대",
         detail:"현재 $146 대비 +40% 상승여력. MS는 매출 성장률이 70%를 유지할 경우 가이던스 상향이 임박했다고 분석.",
         source:"Morgan Stanley / TheStreet" },
-      { date:"2026-04-17", importance:"high", title:"트럼프 이란 강경 기조로 국방 AI 예산 재조명",
-        detail:"Golden Dome·AI 표적 시스템 발주 가속 — PLTR 정부부문 AIP 독점 수혜 부각.",
-        source:"Yahoo Finance" },
-      { date:"2026-04-14", importance:"medium", title:"Warren 상원의원 '빅테크 초과이익세' 발언 — 집단소송 노출 변수",
-        detail:"정부계약 의존도 높은 PLTR에 단기 센티먼트 부담. 구체 법안 단계는 아님.",
-        source:"Bloomberg" },
-      { date:"2026-04-10", importance:"medium", title:"AIP 엔터프라이즈 계약 신규 체결 — Fortune 500 중 5곳 추가",
-        detail:"고객 집중도 분산 + 순환매출 증가로 멀티플 정당화 논리 강화.",
-        source:"Palantir IR" },
       { date:"2026-03-28", importance:"high", title:"국방부 TITAN 프로그램 정식 계약 체결 — $178M",
         detail:"차세대 지상 정보시스템 주계약자로 선정. 2026~2029 다년 매출 확보.",
         source:"DoD 발표" }
     ],
     NVDA: [
+      { date:"2026-05-21", importance:"high", title:"NVDA Q1 FY2027 역대 최고 — 매출 $81.6B(+85%), 배당 2,400% 인상, Q2 $91B 가이던스",
+        detail:"EPS $1.87(예상 $1.78 상회), 매출 $81.6B(+85% YoY). 데이터센터 $75.2B(전체 92%), 네트워킹 +199% YoY. Q2 가이던스 $91B(+95% YoY, 월가 $87.2B 상회). 배당 $0.25/분기로 2,400% 인상. 자사주 추가 $800억. 62명 애널 강력매수, 평균목표 $294.",
+        source:"NVIDIA IR / Kiplinger / Motley Fool (5/20 발표)" },
+      { date:"2026-05-14", importance:"high", title:"피터 틸, Panthalassa 해상 AI 데이터센터 $1.4억 투자 — NVDA칩 탑재",
+        detail:"파력 에너지 기반 부유식 AI 데이터센터. NVDA칩 구동 + Starlink로 AI 추론 서비스. 기업가치 약 $10억. 2027년 북태평양 파일럿 → 2028~2030 상업화. NVDA 데이터센터 수요 新채널 창출.",
+        source:"GeekWire / Fortune / Tom's Hardware (5/14)" },
       { date:"2026-04-18", importance:"high", title:"Nokia와 AI-RAN 파트너십 확장 — 6G 기지국 AI 내재화",
         detail:"Nokia-NVDA 공동 AI-RAN 플랫폼 발표. 통신사向 AI 인프라 신시장 진입.",
         source:"NVIDIA Newsroom / Nokia" },
       { date:"2026-04-17", importance:"high", title:"Nebius에 $2B 전략투자 — HGX B300 유럽 최초 배치",
         detail:"Nebius는 Meta와 $27B, MSFT와 $17.4B 메가계약 체결. AI 인프라 수급 여전히 타이트.",
         source:"NVIDIA / Nebius PR" },
-      { date:"2026-04-15", importance:"medium", title:"TD SYNNEX, Nebius HGX B300 채널 런칭",
-        detail:"엔터프라이즈 GPU 예약제 출시 — B300 수요의 실질 가시화.",
-        source:"StockTitan" },
-      { date:"2026-04-10", importance:"high", title:"Dan Ives '2026 AI Top 5' NVDA 재선정",
-        detail:"Wedbush Ives는 B300 출하·AI 에이전트 상용화가 하반기 촉매라 평가.",
-        source:"Motley Fool" },
       { date:"2026-03-18", importance:"high", title:"GTC 2026 — Rubin GPU 로드맵 공개",
         detail:"2027년 Rubin 출하 계획 확정. 메모리 대역폭 2배·전력 효율 50% 개선.",
         source:"GTC Keynote" }
     ],
     TSLA: [
-      { date:"2026-04-22", importance:"high", title:"🔴 Q1 2026 실적 발표 (D-DAY)",
-        detail:"컨센서스 EPS $0.62, 매출 $24.1B. 가이던스·로보택시 업데이트가 방향성 결정.",
-        source:"Tesla IR" },
+      { date:"2026-05-11", importance:"high", title:"Piper Sandler 'Optimus 공짜로 받는 격' — 로보틱스 재평가 촉구, 주가 +4%",
+        detail:"Piper Sandler 리포트: 현재 테슬라 주가에 Optimus 로봇 사업 가치 미반영. '로봇 1대=자동차 4대 이익' 분석. 머스크 중국 방문(트럼프 동행) 뉴스와 맞물려 주가 +4% 급등.",
+        source:"Piper Sandler / Bloomberg (5/11)" },
+      { date:"2026-05-11", importance:"high", title:"FSD 벨기에 플랜더스 지역 테스트 공식 허가 — 유럽 FSD 상용화 경로 가시화",
+        detail:"유럽 최초 FSD 공도 테스트 허가 취득. 2027년 유럽 FSD 상용화 경로 구체화.",
+        source:"Bloomberg / TSLA IR (5/11)" },
+      { date:"2026-05-06", importance:"medium", title:"Tesla 218,868대 리콜 — 후방카메라 지연 결함(OTA 해결 가능)",
+        detail:"후방카메라 이미지 지연 — 충돌 위험 증가. NHTSA 지시. 소프트웨어 OTA로 해결 예정. 14,575 모델Y 인증 라벨 누락 추가 리콜.",
+        source:"NHTSA / Reuters (5/6)" },
+      { date:"2026-04-22", importance:"high", title:"Q1 2026 실적: EPS $0.41(예상 상회), 배달 358,023(예상 하회)",
+        detail:"EPS $0.41(예상 $0.36 상회). 매출 $22.39B(소폭 상회). 배달 358,023대(컨센서스 365,645 하회). 재고 5만+대 누적.",
+        source:"Tesla IR / Yahoo Finance (4/22)" },
       { date:"2026-04-17", importance:"high", title:"Intel·xAI·SpaceX와 Terafab 반도체 동맹",
         detail:"미국 팹 내재화 — AI칩·FSD칩 자급 체계 구축. 밸류 재평가 논리.",
-        source:"Reuters" },
-      { date:"2026-04-15", importance:"medium", title:"8주 연속 하락 되돌림 — 기관 순매수 전환",
-        detail:"4월 3주차 기관 순매수 $890M. 실적 기대감 선반영 시작.",
-        source:"Bloomberg" },
-      { date:"2026-04-08", importance:"medium", title:"로보택시 Austin 서비스 에어리어 3배 확장",
-        detail:"레벨4 상용화 가시성 — 단, 캘리포니아 DMV 승인은 Q3로 이연.",
-        source:"Tesla Blog" },
-      { date:"2026-03-25", importance:"high", title:"FSD v14 전면 배포 — 개입 거리 3.2배 개선",
-        detail:"NHTSA 데이터 기반 자율주행 수직계열화 구체화.",
-        source:"Tesla" }
+        source:"Reuters" }
     ],
     POET: [
-      { date:"2026-04-18", importance:"high", title:"Wolfpack 공매도 리포트에도 주가 상승 — 기관 매집 확인",
-        detail:"공매도 보고서 발간 후 오히려 +8% 상승. 희석 우려보다 CPO 사이클 기대 우세.",
-        source:"Yahoo Finance" },
-      { date:"2026-04-16", importance:"high", title:"Lite-On과 AI 광통신 전략 제휴",
+      { date:"2026-05-19", importance:"high", title:"⚠️ 집단 소송 다수 + 고객 전량 주문 취소 — 45% 장중 폭락",
+        detail:"Marvell Celestial AI 유닛이 기밀유지 위반을 이유로 POET의 모든 구매 주문 취소. 45% 이상 장중 폭락. 복수 증권 집단소송 제기(PFIC 세금 지위 미공개 + 임원 NDA 위반). 애널리스트 2인 목표가 $8.2(현가 -44% 경고). 포지션 비중 축소 강력 권고.",
+        source:"TimothySykes / 247WallSt / StockTitan (5/18~19)" },
+      { date:"2026-05-18", importance:"high", title:"POET $4억 직접 등록 방식 증자 완료 — $3.13억 현금 확보",
+        detail:"19,047,620주 + 워런트를 $21/주에 발행. 조달 총액 $4억. 제조 확장·R&D·인수에 사용. 자금 확보로 단기 파산 리스크 해소.",
+        source:"StockTitan / POET IR (5/18)" },
+      { date:"2026-05-14", importance:"high", title:"POET, Lumilens와 $5억 5년 공급계약 체결 — 초도 $50M PO",
+        detail:"5년간 $5억 규모 Lumilens 광원 공급 계약. 초도 구매 주문 $50M 포함. 2026년 30,000+ 광엔진 출하 가이던스. 발표 당일 +13% 급등.",
+        source:"StockTitan / POET PR (5/14)" },
+      { date:"2026-05-12", importance:"medium", title:"신임 COO Sandeep Kumar 영입, CFO Thomas Mika 2026년 말 은퇴 예고",
+        detail:"COO 신임 Sandeep Kumar 영입(5/12). CFO Mika는 10년 재직 후 2026년 말 은퇴 예정. 경영진 교체기.",
+        source:"POET IR (5/12)" },
+      { date:"2026-04-16", importance:"medium", title:"Lite-On과 AI 광통신 전략 제휴 — 800G/1.6T 모듈 공동개발",
         detail:"800G/1.6T 모듈 공동개발 — 엔비디아 B300/Rubin 광화 수혜 직접화.",
-        source:"POET PR" },
-      { date:"2026-04-10", importance:"medium", title:"OFC 2026 전시 — 신제품 공개",
-        detail:"Optical Interposer 기반 CPO 후보 양산 단계 시연. 검증 단계 통과.",
-        source:"OFC Conference" },
-      { date:"2026-03-22", importance:"medium", title:"Lessengers 파트너십 확장 — 한국 AI 광통신 공급망 진입",
-        detail:"한국 데이터센터 AI 증설 수요 직접 공략.",
-        source:"전자신문" }
+        source:"POET PR" }
     ],
     CRCL: [
-      { date:"2026-04-14", importance:"high", title:"🔴 집단소송 피소 — Drift Protocol $285M 해킹 방치 혐의",
-        detail:"매사추세츠 연방법원, 북한 Lazarus 추정 해커가 Circle CCTP로 $230M USDC 이동하는 동안 Circle이 동결하지 않았다는 과실 주장. Circle은 '법원명령 없는 자의적 동결은 도덕적 딜레마'라며 방어.",
-        source:"TheStreet Crypto / 코인데스크 KR" },
-      { date:"2026-04-16", importance:"high", title:"Tether, Drift에 긴급 유동성 공급 — USDC 점유율 잠식 우려",
-        detail:"해킹 이후 Tether USDT가 대체 결제 수단으로 부상. USDC 시장점유율 단기 하락 리스크.",
-        source:"CoinDesk" },
-      { date:"2026-04-12", importance:"medium", title:"Charles Schwab, BTC·ETH 현물 거래 정식 진출",
-        detail:"전통 자산운용사의 크립토 진입 — 장기적 스테이블코인 유통량 확대 호재.",
-        source:"Schwab PR" },
-      { date:"2026-04-01", importance:"high", title:"Drift Protocol $285M 해킹 발생 — USDC CCTP 악용",
-        detail:"Solana 기반 DeFi. 해커가 Circle CCTP 100건 이상 이체로 Ethereum으로 자금 세탁. 6~8시간 동안 동결 없음.",
-        source:"Blockonomi" }
+      { date:"2026-05-12", importance:"high", title:"HC Wainwright CRCL Buy 업그레이드 — 목표가 $85→$150(+76%)",
+        detail:"H.C. Wainwright가 Neutral에서 Buy로 상향, 목표가 $85→$150. ARC 토큰 생태계 분석 반영. Wells Fargo: '암호화폐 섹터에서 가장 저평가된 승자'.",
+        source:"H.C. Wainwright / Wells Fargo (5/12)" },
+      { date:"2026-05-11", importance:"high", title:"Q1 2026 실적 강력 성장 + ARC 토큰 프리세일 $222M 조달",
+        detail:"Q1 강력 성장 확인 → 장전 +4% 급등. ARC 토큰 프리세일 $222M 조달(자체 블록체인 생태계). USDC가 달러 디지털 통화 거래 약 80% 점유(CEO 발언). Meta 인스타그램 크리에이터 페이먼트 USDC 채택 확정.",
+        source:"Circle IR / CNBC / StockTitan (5/11)" },
+      { date:"2026-05-05", importance:"medium", title:"Wells Fargo '스테이블코인 섹터 저평가 승자' 평가",
+        detail:"Wells Fargo: 규제 명확화 + USDC 실사용 확대 = CRCL이 최대 수혜. CLARITY Act 진전 수혜.",
+        source:"Wells Fargo (5/5)" },
+      { date:"2026-04-14", importance:"medium", title:"집단소송 피소 — Drift Protocol $285M 해킹 방치 혐의",
+        detail:"매사추세츠 연방법원. 북한 Lazarus 추정 해커 CCTP 악용. Circle은 '법원명령 없는 동결은 도덕적 딜레마'라며 방어. 소송 진행 중.",
+        source:"TheStreet Crypto / 코인데스크 KR" }
     ],
     IONQ: [
       { date:"2026-04-17", importance:"high", title:"광집적 이온트랩(Photonic Trapped-Ion) 세계 최초 시연",
@@ -1731,6 +1731,18 @@ function App() {
       localStorage.setItem("investment_notes_v1", JSON.stringify(notesStore));
     } catch (e) {}
   }, [notesStore]);
+  // ===== 배당금 관리 =====
+  const [dividendStore, setDividendStore] = useState(() => {
+    try {
+      const raw = localStorage.getItem("dividend_store_v1");
+      return raw ? JSON.parse(raw) : { records: [] };
+    } catch(e) { return { records: [] }; }
+  });
+  const [divDraft, setDivDraft] = useState({ month: "", ticker: "", amount: "", note: "" });
+  const [divSaveStatus, setDivSaveStatus] = useState("");
+  useEffect(() => {
+    try { localStorage.setItem("dividend_store_v1", JSON.stringify(dividendStore)); } catch(e) {}
+  }, [dividendStore]);
   const canvasRef = useRef(null);
   const fileInputRef = useRef(null);
   const titleInputRef = useRef(null);
@@ -3169,6 +3181,10 @@ ${sector.name} 섹터에 대해 최근 30일 핫뉴스를 종합해 정식 리�
     id: "notes",
     icon: "📝",
     label: "투자노트"
+  }, {
+    id: "dividend",
+    icon: "💰",
+    label: "배당"
   }];
   // ===== 스와이프 탭 네비게이션 =====
   // 모바일 콘텐츠 영역에서 좌우로 밀면 탭 전환 (우→좌:다음, 좌→우:이전)
@@ -7452,6 +7468,81 @@ JSON 배열만 반환 (마크다운 금지):
           done.map(x => Row(x, true))
         );
       })()
+    );
+  })()), tab === "dividend" && /*#__PURE__*/React.createElement("div", null, (() => {
+    const records = (dividendStore.records || []).sort((a, b) => b.month.localeCompare(a.month));
+    const totalAll = records.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    const thisYear = new Date().getFullYear().toString();
+    const totalThisYear = records.filter(r => r.month && r.month.startsWith(thisYear)).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    const byStock = {};
+    records.forEach(r => { const t = r.ticker || "기타"; byStock[t] = (byStock[t] || 0) + (Number(r.amount) || 0); });
+    const stockList = Object.entries(byStock).sort((a, b) => b[1] - a[1]);
+    const byMonth = {};
+    records.forEach(r => { byMonth[r.month] = (byMonth[r.month] || 0) + (Number(r.amount) || 0); });
+    const months = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
+    const rate = manualRate || usdKrw || 1380;
+    const krwStr = (usd) => "₩" + Math.round(usd * rate).toLocaleString();
+    const addDividend = () => {
+      if (!divDraft.month || !divDraft.amount) { setDivSaveStatus("❗ 월과 금액을 입력해주세요"); setTimeout(() => setDivSaveStatus(""), 2000); return; }
+      setDividendStore(prev => ({ ...prev, records: [...(prev.records || []), { id: Date.now().toString(), month: divDraft.month, ticker: (divDraft.ticker || "기타").toUpperCase(), amount: Number(divDraft.amount), note: divDraft.note || "", createdAt: new Date().toISOString() }] }));
+      setDivDraft({ month: "", ticker: "", amount: "", note: "" });
+      setDivSaveStatus("✅ 저장됨"); setTimeout(() => setDivSaveStatus(""), 2000);
+    };
+    const delDividend = (id) => setDividendStore(prev => ({ ...prev, records: (prev.records || []).filter(r => r.id !== id) }));
+    return /*#__PURE__*/React.createElement(React.Fragment, null,
+      /*#__PURE__*/React.createElement("div", { style: { fontSize: 11, color: "#555", marginBottom: 12, textAlign: "center" } }, "💡 매월 5일 카톡 알림 수신 후 삼성증권 배당내역을 직접 입력하세요"),
+      /*#__PURE__*/React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 14 } },
+        /*#__PURE__*/React.createElement("div", { style: { background: "#111", borderRadius: 14, padding: "14px 16px" } },
+          /*#__PURE__*/React.createElement("div", { style: { fontSize: 10, color: "#666", marginBottom: 4 } }, "누적 배당합계"),
+          /*#__PURE__*/React.createElement("div", { style: { fontSize: 22, fontWeight: 800, color: G } }, "$" + totalAll.toFixed(2)),
+          /*#__PURE__*/React.createElement("div", { style: { fontSize: 10, color: "#555" } }, krwStr(totalAll))
+        ),
+        /*#__PURE__*/React.createElement("div", { style: { background: "#111", borderRadius: 14, padding: "14px 16px" } },
+          /*#__PURE__*/React.createElement("div", { style: { fontSize: 10, color: "#666", marginBottom: 4 } }, new Date().getFullYear() + "년 배당합계"),
+          /*#__PURE__*/React.createElement("div", { style: { fontSize: 22, fontWeight: 800, color: "#ffd60a" } }, "$" + totalThisYear.toFixed(2)),
+          /*#__PURE__*/React.createElement("div", { style: { fontSize: 10, color: "#555" } }, krwStr(totalThisYear))
+        )
+      ),
+      /*#__PURE__*/React.createElement("div", { style: { background: "#111", borderRadius: 14, padding: "14px 16px", marginBottom: 14 } },
+        /*#__PURE__*/React.createElement("div", { style: { fontSize: 13, fontWeight: 700, color: "#ccc", marginBottom: 10 } }, "💰 배당금 추가"),
+        /*#__PURE__*/React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 } },
+          /*#__PURE__*/React.createElement("input", { type: "month", value: divDraft.month, onChange: e => setDivDraft(d => ({ ...d, month: e.target.value })), style: { background: "#0d0d0d", border: "1px solid #222", borderRadius: 8, padding: "8px 10px", color: "#fff", fontSize: 13, fontFamily: "inherit", width: "100%", colorScheme: "dark" } }),
+          /*#__PURE__*/React.createElement("input", { type: "text", placeholder: "종목 (예: NVDA)", value: divDraft.ticker, onChange: e => setDivDraft(d => ({ ...d, ticker: e.target.value })), style: { background: "#0d0d0d", border: "1px solid #222", borderRadius: 8, padding: "8px 10px", color: "#fff", fontSize: 13, fontFamily: "inherit", width: "100%" } })
+        ),
+        /*#__PURE__*/React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 } },
+          /*#__PURE__*/React.createElement("input", { type: "number", placeholder: "배당금액 ($)", value: divDraft.amount, onChange: e => setDivDraft(d => ({ ...d, amount: e.target.value })), step: "0.01", style: { background: "#0d0d0d", border: "1px solid #222", borderRadius: 8, padding: "8px 10px", color: "#fff", fontSize: 13, fontFamily: "inherit", width: "100%" } }),
+          /*#__PURE__*/React.createElement("input", { type: "text", placeholder: "메모 (선택)", value: divDraft.note, onChange: e => setDivDraft(d => ({ ...d, note: e.target.value })), style: { background: "#0d0d0d", border: "1px solid #222", borderRadius: 8, padding: "8px 10px", color: "#fff", fontSize: 13, fontFamily: "inherit", width: "100%" } })
+        ),
+        /*#__PURE__*/React.createElement("button", { onClick: addDividend, style: { width: "100%", background: G, color: "#000", border: "none", borderRadius: 8, padding: "10px 0", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" } }, "저장"),
+        divSaveStatus && /*#__PURE__*/React.createElement("div", { style: { textAlign: "center", marginTop: 8, fontSize: 12, color: G } }, divSaveStatus)
+      ),
+      stockList.length > 0 && /*#__PURE__*/React.createElement("div", { style: { background: "#111", borderRadius: 14, padding: "14px 16px", marginBottom: 14 } },
+        /*#__PURE__*/React.createElement("div", { style: { fontSize: 13, fontWeight: 700, color: "#ccc", marginBottom: 10 } }, "📊 종목별 배당합계"),
+        stockList.map(([ticker, amt]) => /*#__PURE__*/React.createElement("div", { key: ticker, style: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: "1px solid #161616" } },
+          /*#__PURE__*/React.createElement("span", { style: { fontSize: 13, fontWeight: 600, color: "#ddd" } }, ticker),
+          /*#__PURE__*/React.createElement("div", { style: { textAlign: "right" } },
+            /*#__PURE__*/React.createElement("div", { style: { fontSize: 13, fontWeight: 700, color: G } }, "$" + amt.toFixed(2)),
+            /*#__PURE__*/React.createElement("div", { style: { fontSize: 10, color: "#555" } }, krwStr(amt))
+          )
+        ))
+      ),
+      /*#__PURE__*/React.createElement("div", { style: { background: "#111", borderRadius: 14, padding: "14px 16px" } },
+        /*#__PURE__*/React.createElement("div", { style: { fontSize: 13, fontWeight: 700, color: "#ccc", marginBottom: 10 } }, "📅 월별 배당 내역"),
+        records.length === 0
+          ? /*#__PURE__*/React.createElement("div", { style: { textAlign: "center", padding: "24px 0", color: "#555", fontSize: 12 } }, "배당 기록이 없습니다. 매월 5일 카톡 알림 후 추가하세요 📲")
+          : months.map(month => /*#__PURE__*/React.createElement("div", { key: month, style: { marginBottom: 12 } },
+              /*#__PURE__*/React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6, borderBottom: "1px solid #1a1a1a", paddingBottom: 4 } },
+                /*#__PURE__*/React.createElement("div", { style: { fontSize: 12, fontWeight: 700, color: "#888" } }, month),
+                /*#__PURE__*/React.createElement("div", { style: { fontSize: 12, fontWeight: 700, color: "#ffd60a" } }, "$" + (byMonth[month] || 0).toFixed(2))
+              ),
+              records.filter(r => r.month === month).map(r => /*#__PURE__*/React.createElement("div", { key: r.id, style: { display: "flex", alignItems: "center", gap: 8, padding: "6px 8px", background: "#0d0d0d", borderRadius: 8, marginBottom: 4 } },
+                /*#__PURE__*/React.createElement("span", { style: { fontSize: 11, fontWeight: 700, color: G, minWidth: 50 } }, r.ticker || "기타"),
+                /*#__PURE__*/React.createElement("span", { style: { fontSize: 12, color: "#fff", fontWeight: 600 } }, "$" + (Number(r.amount) || 0).toFixed(2)),
+                r.note && /*#__PURE__*/React.createElement("span", { style: { fontSize: 10, color: "#666", flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, r.note),
+                /*#__PURE__*/React.createElement("button", { onClick: () => delDividend(r.id), style: { marginLeft: "auto", background: "transparent", border: "none", color: "#555", fontSize: 13, cursor: "pointer", fontFamily: "inherit", padding: "2px 4px" } }, "×")
+              ))
+            ))
+      )
     );
   })()), /*#__PURE__*/React.createElement("style", null, `
         @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.2}}
