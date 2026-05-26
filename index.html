@@ -6402,17 +6402,6 @@ JSON 배열만 반환 (마크다운 금지):
         isOpen: !!openCards[s.ticker],
         onToggle: () => toggleCard(s.ticker)
       })),
-      curatedCards.length > 0 && /*#__PURE__*/React.createElement("div", {
-        key: "h-cur",
-        style: { fontSize: 11, color: "#888", letterSpacing: 1.2, fontWeight: 700, marginBottom: 8, marginTop: 14 }
-      }, "🔍 오늘의 추천 픽 (" + curatedCards.length + ")"),
-      ...curatedCards.map((s, i) => /*#__PURE__*/React.createElement(ZeroCard, {
-        key: "c-" + s.ticker,
-        s: s,
-        livePrice: livePrices[s.ticker],
-        isOpen: !!openCards[s.ticker],
-        onToggle: () => toggleCard(s.ticker)
-      }))
     ].filter(Boolean);
   })(), !zeroLoading && zeroStocks.length === 0 && (!portfolio || portfolio.length === 0) && !zeroError && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -7560,3 +7549,4 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 </script>
 </body>
 </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
