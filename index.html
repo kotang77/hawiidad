@@ -2428,7 +2428,7 @@ async function callClaude(body) {
 const PORTFOLIO_STORAGE_KEY = "portfolio_v1";
 // 영구 퇴출 종목 (2026-12-06 대표 결정): 포트폴리오에 다시 들어오지 않는다
 const EXCLUDED_TICKERS = ["POET"];
-// 다루는 범위 (2026-12-06 대표 결정): 보유 종목 외 종목의 정보·기사·뉴스·분석은 다루지 않는다
+// 다루는 범위 (2026-12-06 대표 결정): 보유 종목 뉴스·분석에는 보유 종목만. 100억 뉴스의 추천 종목·섹터 뉴스(신규 발굴)는 유지. POET은 어디에도 넣지 않는다
 function loadPortfolioFromStorage() {
   try {
     const saved = localStorage.getItem(PORTFOLIO_STORAGE_KEY);
@@ -7818,7 +7818,7 @@ JSON 배열만 반환 (마크다운 금지):
       )
     
 ));
-  })()), tab === "zero" && /*#__PURE__*/React.createElement("div", null, subMenu("zero", [["hot", "핫뉴스·공시"], ["sector", "섹터 뉴스"], ["pick", "추천 종목"], ["media", "인사이트"]]), /*#__PURE__*/React.createElement("div", { style: { fontSize: 12, color: "#8e8e93", margin: "2px 0 12px", lineHeight: 1.5 } }, "보유 종목 외 종목의 정보·기사·뉴스·분석은 다루지 않습니다."),
+  })()), tab === "zero" && /*#__PURE__*/React.createElement("div", null, subMenu("zero", [["hot", "핫뉴스·공시"], ["sector", "섹터 뉴스"], ["pick", "추천 종목"], ["media", "인사이트"]]), /*#__PURE__*/React.createElement("div", { style: { fontSize: 12, color: "#8e8e93", margin: "2px 0 12px", lineHeight: 1.5 } }, "보유 종목의 뉴스·분석은 보유 종목만 다룹니다. '추천 종목'·'섹터 뉴스'는 신규 발굴용입니다."),
 (sub.zero === "hot") && ((() => {
     // ===== 100억 핫뉴스: 보유 전체 종목의 그날 핫뉴스를 한 묶음으로 표시 =====
     const ND = (typeof window !== "undefined" && window.__NEWS_DATA) || {};
