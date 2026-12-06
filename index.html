@@ -773,8 +773,7 @@ window.__NEWS_DATA = {
           "impact": "부정",
           "stocks": [
             "NVDA",
-            "PLTR",
-            "POET"
+            "PLTR"
           ]
         },
         {
@@ -1989,7 +1988,6 @@ const DEFAULT_RATES = {
   PLTR: 50,
   NVDA: 30,
   TSLA: 15,
-  POET: 20,
   CRCL: 20,
   IONQ: 25,
   TSL3: -20,
@@ -2360,7 +2358,6 @@ const TICKER_DOMAIN = {
   PLTR: "palantir.com",
   NVDA: "nvidia.com",
   TSLA: "tesla.com",
-  POET: "poet-technologies.com",
   CRCL: "circle.com",
   IONQ: "ionq.com",
   TSL3: "tesla.com"
@@ -2379,7 +2376,7 @@ function logoSources(ticker) {
 // 각 종목 브랜드 컬러 (로고 로드 실패 시 폴백 배경)
 const TICKER_COLOR = {
   PLTR: "#000000", NVDA: "#76b900", TSLA: "#cc0000",
-  POET: "#00a9e0", CRCL: "#3d4eb7", IONQ: "#ffb300",
+  CRCL: "#3d4eb7", IONQ: "#ffb300",
   TSL3: "#cc0000"
 };
 // 다크 배경에서 어두운 로고가 묻히는 티커 — CSS invert 필터로 밝게 반전
@@ -2429,6 +2426,9 @@ async function callClaude(body) {
 }
 // 포트폴리오 localStorage 저장/로딩 유틸 (모바일 백그라운드 리로드 시 상태 복구)
 const PORTFOLIO_STORAGE_KEY = "portfolio_v1";
+// 영구 퇴출 종목 (2026-12-06 대표 결정): 포트폴리오에 다시 들어오지 않는다
+const EXCLUDED_TICKERS = ["POET"];
+// 다루는 범위 (2026-12-06 대표 결정): 보유 종목 외 종목의 정보·기사·뉴스·분석은 다루지 않는다
 function loadPortfolioFromStorage() {
   try {
     const saved = localStorage.getItem(PORTFOLIO_STORAGE_KEY);
@@ -2436,22 +2436,13 @@ function loadPortfolioFromStorage() {
     const parsed = JSON.parse(saved);
     if (!Array.isArray(parsed)) return null;
     // 기본 유효성 검사: 티커가 있는 항목만 통과
-    const valid = parsed.filter(s => s && typeof s.ticker === "string" && s.ticker.length > 0);
+    const valid = parsed.filter(s => s && typeof s.ticker === "string" && s.ticker.length > 0 && !EXCLUDED_TICKERS.includes(s.ticker.toUpperCase()));
     return valid.length > 0 ? valid : [];  // 사용자가 전체 삭제한 상태도 존중 (빈 배열)
   } catch (e) { return null; }
 }
 function savePortfolioToStorage(pf) {
-  try { localStorage.setItem(PORTFOLIO_STORAGE_KEY, JSON.stringify(pf || [])); } catch (e) {}
+  try { localStorage.setItem(PORTFOLIO_STORAGE_KEY, JSON.stringify((pf || []).filter(s => !(s && typeof s.ticker === "string" && EXCLUDED_TICKERS.includes(s.ticker.toUpperCase()))))); } catch (e) {}
 }
-// 2026-12-06: POET 보유 종료 — 기기에 저장된 포트폴리오에서 1회만 제거 (이후 다시 추가하면 유지됨)
-(function removePoetOnce() {
-  try {
-    if (localStorage.getItem("poet_removed_20261206")) return;
-    const pf = loadPortfolioFromStorage();
-    if (pf) savePortfolioToStorage(pf.filter(x => x.ticker !== "POET"));
-    localStorage.setItem("poet_removed_20261206", "1");
-  } catch (e) {}
-})();
 // 데이터 백업/복원 — Chrome 캐시 삭제 또는 PWA 재설치 시 데이터 보호
 const BACKUP_KEYS = [
   "portfolio_v1",
@@ -6649,21 +6640,21 @@ JSON 배열만 반환 (마크다운 금지):
   }, [{
     l: "보수적",
     r: {
-      PLTR: 30, NVDA: 20, TSLA: 10, POET: 10, CRCL: 15, IONQ: 20, TSL3: -30,
+      PLTR: 30, NVDA: 20, TSLA: 10, CRCL: 15, IONQ: 20, TSL3: -30,
       KOPN: 15, RKLB: 20, IREN: 12, SPIR: 15, DXYZ: 10
     },
     color: "#00b4d8"
   }, {
     l: "중립",
     r: {
-      PLTR: 50, NVDA: 30, TSLA: 15, POET: 20, CRCL: 20, IONQ: 25, TSL3: -20,
+      PLTR: 50, NVDA: 30, TSLA: 15, CRCL: 20, IONQ: 25, TSL3: -20,
       KOPN: 35, RKLB: 40, IREN: 30, SPIR: 35, DXYZ: 25
     },
     color: G
   }, {
     l: "낙관적",
     r: {
-      PLTR: 80, NVDA: 50, TSLA: 30, POET: 50, CRCL: 40, IONQ: 60, TSL3: -10,
+      PLTR: 80, NVDA: 50, TSLA: 30, CRCL: 40, IONQ: 60, TSL3: -10,
       KOPN: 70, RKLB: 80, IREN: 65, SPIR: 75, DXYZ: 55
     },
     color: "#ffd60a"
@@ -7827,7 +7818,7 @@ JSON 배열만 반환 (마크다운 금지):
       )
     
 ));
-  })()), tab === "zero" && /*#__PURE__*/React.createElement("div", null, subMenu("zero", [["hot", "핫뉴스·공시"], ["sector", "섹터 뉴스"], ["pick", "추천 종목"], ["media", "인사이트"]]),
+  })()), tab === "zero" && /*#__PURE__*/React.createElement("div", null, subMenu("zero", [["hot", "핫뉴스·공시"], ["sector", "섹터 뉴스"], ["pick", "추천 종목"], ["media", "인사이트"]]), /*#__PURE__*/React.createElement("div", { style: { fontSize: 12, color: "#8e8e93", margin: "2px 0 12px", lineHeight: 1.5 } }, "보유 종목 외 종목의 정보·기사·뉴스·분석은 다루지 않습니다."),
 (sub.zero === "hot") && ((() => {
     // ===== 100억 핫뉴스: 보유 전체 종목의 그날 핫뉴스를 한 묶음으로 표시 =====
     const ND = (typeof window !== "undefined" && window.__NEWS_DATA) || {};
