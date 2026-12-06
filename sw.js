@@ -1,4 +1,4 @@
-/* 하와이백억아빠 투자가이드 — Service Worker
+/* 002stock — Service Worker
  * Strategy:
  *  - Precache: app shell (index.html, manifest, icons) → instant cold-start + offline
  *  - Same-origin static: cache-first
@@ -7,7 +7,7 @@
  *  - Navigation fallback: if offline → serve cached index.html
  */
 
-const CACHE_VERSION = "v55.2026-05-23-buyprice";
+const CACHE_VERSION = "v56.2026-12-06-002stock";
 const SHELL_CACHE = `shell-${CACHE_VERSION}`;
 const CDN_CACHE = `cdn-${CACHE_VERSION}`;
 
@@ -15,9 +15,9 @@ const SHELL_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon-192.png?v=11",
-  "./icon-512.png?v=11",
-  "./icon-512-maskable.png?v=11",
+  "./icon-192.png?v=12",
+  "./icon-512.png?v=12",
+  "./icon-512-maskable.png?v=12",
   "./splash-image.png?v=1",
 ];
 

@@ -1,14 +1,14 @@
 {
   "id": "/hawiidad/",
-  "name": "부의확신",
-  "short_name": "부의확신",
-  "description": "하와이 백억아빠 · 2030년까지 700만불 달성을 위한 포트폴리오 추적",
+  "name": "002stock",
+  "short_name": "002stock",
+  "description": "002stock · 2030년 목표 달성을 위한 포트폴리오 추적",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#faf6ec",
-  "theme_color": "#faf6ec",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "ko",
   "dir": "ltr",
   "categories": [
@@ -17,19 +17,19 @@
   ],
   "icons": [
     {
-      "src": "./icon-192.png?v=11",
+      "src": "./icon-192.png?v=12",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png?v=11",
+      "src": "./icon-512.png?v=12",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512-maskable.png?v=11",
+      "src": "./icon-512-maskable.png?v=12",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
