@@ -2277,6 +2277,51 @@ const ZERO_SEARCH_PROMPT = `당신은 피터 틸의 제로투원 철학으로 �
 signal 값은 반드시: 강력매수 / 매수 / 보유 / 매도검토 / 즉시매도 중 하나
 monopoly 값은 반드시: 독점기술 / 네트워크효과 / 브랜드독점 / 규모의경제 / 비밀 중 하나
 JSON 외 다른 텍스트 절대 금지.`;
+// LLM이 돌려준 JSON을 너그럽게 읽기: 코드펜스·설명문 제거, 문자열 안의 따옴표·줄바꿈 처리, 끝 쉼표 제거, 잘린 응답 닫기
+function looseJsonParse(text) {
+  const src = String(text || "").replace(/^```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
+  const start = src.search(/[\[{]/);
+  if (start < 0) return JSON.parse(src);
+  const body = src.slice(start);
+  const lastClose = body.lastIndexOf(body[0] === "{" ? "}" : "]");
+  if (lastClose > 0) { try { return JSON.parse(body.slice(0, lastClose + 1)); } catch (e0) {} }
+  let out = "", inStr = false, esc = false;
+  const stack = [];
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (inStr) {
+      if (esc) { out += c; esc = false; continue; }
+      if (c === "\\") { out += c; esc = true; continue; }
+      if (c === '"') {
+        let j = i + 1, nl = false;
+        while (j < body.length && /\s/.test(body[j])) { if (body[j] === "\n") nl = true; j++; }
+        const nx = body[j];
+        if (nx === undefined || nx === "," || nx === "}" || nx === "]" || nx === ":" || (nl && (nx === '"' || nx === "{" || nx === "["))) { out += c; inStr = false; }
+        else out += '\\"';
+        continue;
+      }
+      if (c === "\n") { out += "\\n"; continue; }
+      if (c === "\r") continue;
+      if (c === "\t") { out += "\\t"; continue; }
+      if (c < " ") continue;
+      out += c;
+      continue;
+    }
+    if (c === '"') { inStr = true; out += c; continue; }
+    if (c === "{" || c === "[") { stack.push(c === "{" ? "}" : "]"); out += c; continue; }
+    if (c === "}" || c === "]") { if (stack.length) stack.pop(); out += c; if (!stack.length) break; continue; }
+    out += c;
+  }
+  if (inStr) out += '"';
+  if (stack.length) {
+    out = out.replace(/[,:\s]+$/, "");
+    out = out.replace(/,\s*"[^"\\]*"$/, "").replace(/([{\[])\s*"[^"\\]*"$/, "$1");
+    while (stack.length) out += stack.pop();
+  }
+  out = out.replace(/,(\s*[\]}])/g, "$1");
+  out = out.replace(/([}\]"])(\s*\n\s*)(["{\[])/g, "$1,$2$3");
+  return JSON.parse(out);
+}
 function extractObj(text) {
   try {
     return JSON.parse(text.replace(/```json|```/g, "").trim());
@@ -2288,6 +2333,7 @@ function extractObj(text) {
       return JSON.parse(text.slice(s, en + 1));
     } catch (e) {}
   }
+  try { return looseJsonParse(text); } catch (e) {}
   return null;
 }
 function extractArr(text) {
@@ -2301,6 +2347,7 @@ function extractArr(text) {
       return JSON.parse(text.slice(s, en + 1));
     } catch (e) {}
   }
+  try { return looseJsonParse(text); } catch (e) {}
   return null;
 }
 // ------ 로고 유틸 ------
@@ -3465,7 +3512,7 @@ ${newsCtx || "-"}
       const raw = (data.content || []).map(c => c.text || "").join("").trim();
       const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
       const m = cleaned.match(/\{[\s\S]*\}/);
-      const parsed = JSON.parse(m ? m[0] : cleaned);
+      const parsed = looseJsonParse(m ? m[0] : cleaned);
       if (!parsed.scoreBreakdown) throw new Error("응답에 scoreBreakdown 없음");
       // 3) zeroStocks 업데이트 + __NEWS_DATA 캐시
       setZeroStocks(prev => prev.map(s =>
@@ -3591,7 +3638,7 @@ ${newsCtx || "-"}
       });
       let raw = (data.content?.map(c => c.text || "").join("") || "").trim();
       raw = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```\s*$/i, "");
-      const parsed = JSON.parse(raw);
+      const parsed = looseJsonParse(raw);
       const strat = {
         monthTag: todayMonth,
         lastUpdated: new Date().toISOString().slice(0, 10),
@@ -3756,7 +3803,7 @@ ${newsCtx || "-"}
       const arrStart = jsonStr.indexOf("[");
       const arrEnd = jsonStr.lastIndexOf("]");
       if (arrStart >= 0 && arrEnd > arrStart) jsonStr = jsonStr.slice(arrStart, arrEnd + 1);
-      const parsed = JSON.parse(jsonStr);
+      const parsed = looseJsonParse(jsonStr);
       if (!Array.isArray(parsed)) throw new Error("응답 형식 오류 (배열 아님)");
       // 정규화
       const normalized = parsed.map(n => ({
@@ -4001,7 +4048,7 @@ JSON 한 객체만 반환 (마크다운/설명/코드펜스 금지).
         const objStart = jsonStr.indexOf("{");
         const objEnd = jsonStr.lastIndexOf("}");
         if (objStart >= 0 && objEnd > objStart) jsonStr = jsonStr.slice(objStart, objEnd + 1);
-        const parsed = JSON.parse(jsonStr);
+        const parsed = looseJsonParse(jsonStr);
         if (parsed && parsed.zero && parsed.zero.ticker) {
           const z = parsed.zero;
           z.ticker = String(z.ticker).toUpperCase().trim();
@@ -4130,14 +4177,14 @@ ${sector.name} 섹터에 대해 최근 30일 핫뉴스를 종합해 정식 리�
 
       const data = await callClaude({
         model: "claude-haiku-4-5-20251001",
-        max_tokens: 2200,
+        max_tokens: 4000,
         system,
         messages: [{ role: "user", content: `${sector.name} 섹터 ${today} 기준 최근 30일 종합 리서치 리포트를 JSON으로 작성해주세요.` }]
       });
       const raw = (data.content || []).map(c => c.text || "").join("").trim();
       const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
       const m = cleaned.match(/\{[\s\S]*\}/);
-      const parsed = JSON.parse(m ? m[0] : cleaned);
+      const parsed = looseJsonParse(m ? m[0] : cleaned);
       const report = { ...parsed, generatedAt: new Date().toISOString(), _isAnalystReport: true };
       setSectorNews(report);
       sectorNewsRef.current = report;
@@ -4353,7 +4400,7 @@ ${sector.name} 섹터에 대해 최근 30일 핫뉴스를 종합해 정식 리�
       const raw = (data.content || []).map(c => c.text || "").join("").trim();
       const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
       const m = cleaned.match(/\{[\s\S]*\}/);
-      const parsed = JSON.parse(m ? m[0] : cleaned);
+      const parsed = looseJsonParse(m ? m[0] : cleaned);
       if (!parsed.ticker) throw new Error("추천 응답 파싱 실패");
       const pick = {
         ...parsed,
@@ -4402,7 +4449,7 @@ ${sector.name} 섹터에 대해 최근 30일 핫뉴스를 종합해 정식 리�
       const raw = (data.content || []).map(c => c.text || "").join("").trim();
       const cleaned = raw.replace(/^\u0060\u0060\u0060(?:json)?\s*/i, "").replace(/\s*\u0060\u0060\u0060$/, "").trim();
       const m = cleaned.match(/\{[\s\S]*\}/);
-      const parsed = JSON.parse(m ? m[0] : cleaned);
+      const parsed = looseJsonParse(m ? m[0] : cleaned);
       if (!parsed.movie && !parsed.book) throw new Error("추천 응답 파싱 실패");
       const media = { ...parsed, weekKey: currentWeek, generatedAt: new Date().toISOString() };
       setWeeklyMedia(media);
@@ -4503,7 +4550,7 @@ ${sector.name} 섹터에 대해 최근 30일 핫뉴스를 종합해 정식 리�
       const raw = (data.content || []).map(c => c.text || "").join("").trim();
       const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
       const m = cleaned.match(/\{[\s\S]*\}/);
-      const parsed = JSON.parse(m ? m[0] : cleaned);
+      const parsed = looseJsonParse(m ? m[0] : cleaned);
       if (!parsed.scores) {
         throw new Error(`Claude가 ${profile.ticker}(${profile.name})에 대한 충분한 분석 데이터를 제공하지 못했습니다.`);
       }
@@ -4615,7 +4662,7 @@ gaps: 솔직한 약점 2-3개. gapAreas/gapConcerns/gapSuggestions 길이 같게
       let report;
       let parseErr = null;
       try {
-        report = JSON.parse(cleaned);
+        report = looseJsonParse(cleaned);
       } catch (e1) {
         parseErr = e1;
         // 1차 repair
